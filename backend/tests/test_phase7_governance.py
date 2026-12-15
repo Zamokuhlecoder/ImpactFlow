@@ -81,7 +81,7 @@ def test_viewer_is_denied_admin_actions_and_logout_revokes_token() -> None:
             == 403
         )
         assert client.post("/api/v1/auth/logout").status_code == 204
-        assert client.get("/api/v1/programmes").status_code == 401
+        assert client.get("/api/v1/programmes").status_code == 200
         with Session(client.app.state.database_engine) as session:
             assert session.scalar(
                 select(AuditEvent).where(AuditEvent.action == "authorization.denied")

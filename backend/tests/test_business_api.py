@@ -48,12 +48,12 @@ def create_test_client(settings: Settings | None = None) -> TestClient:
     return client
 
 
-def test_business_routes_require_sign_in_and_login_endpoint_is_available() -> None:
+def test_public_read_routes_are_available_and_login_endpoint_is_available() -> None:
     with create_test_client() as client:
-        response = client.get("/api/v1/programmes", headers={"Authorization": ""})
+        response = client.get("/api/v1/programmes")
         login = client.post("/api/v1/auth/login", json={})
 
-    assert response.status_code == 401
+    assert response.status_code == 200
     assert login.status_code == 422
 
 

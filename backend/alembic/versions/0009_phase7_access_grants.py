@@ -1,6 +1,6 @@
 """Add dataset-scoped governance access grants.
 
-Revision ID: 0009_phase7_dataset_access_grants
+Revision ID: 0009_phase7_access_grants
 Revises: 0008_phase7_governance
 """
 
@@ -10,7 +10,7 @@ from alembic import op
 from app import governance_models  # noqa: F401
 from app.database.base import Base
 
-revision: str = "0009_phase7_dataset_access_grants"
+revision: str = "0009_phase7_access_grants"
 down_revision: str | None = "0008_phase7_governance"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None

@@ -143,7 +143,7 @@ def _validate_record(
     return None, sorted(set(errors))
 
 
-def _gold_datasets(records: list[dict[str, object]]) -> dict[str, list[dict[str, object]]]:
+def build_gold_datasets(records: list[dict[str, object]]) -> dict[str, list[dict[str, object]]]:
     frame = pd.DataFrame(records)
     participant_count = (
         frame["beneficiary_id"].nunique()
@@ -271,7 +271,7 @@ def transform_records(
     return {
         "silver": silver,
         "quarantine": rejected,
-        "gold": _gold_datasets(silver) if silver else {
+        "gold": build_gold_datasets(silver) if silver else {
             "beneficiary_summary": [],
             "programme_performance": [],
             "provincial_performance": [],

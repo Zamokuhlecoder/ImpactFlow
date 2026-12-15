@@ -11,10 +11,13 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import Depends, HTTPException, Request, status
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.audit import record_audit
 from app.core.config import Settings
 from app.database.session import get_db_session
+from app.governance_models import RevokedToken
 from app.models import User
 
 ROLES = ("admin", "data_owner", "data_steward", "data_engineer", "viewer")
@@ -38,7 +41,7 @@ PERMISSIONS: dict[str, frozenset[str]] = {
     ),
     "viewer": frozenset({"dataset.view", "access.request"}),
 }
-SERVICE_PERMISSIONS = frozenset({"quality.run", "dataset.view"})
+SERVICE_PERMISSIONS = frozenset({"quality.run", "dataset.view", "pipeline.execute"})
 _SCRYPT = {"n": 2**14, "r": 8, "p": 1}
 
 
@@ -90,7 +93,7 @@ def read_token(token: str, settings: Settings, now: float | None = None) -> UUID
         if not hmac.compare_digest(expected, signature):
             return None
         claims = json.loads(_unb64(body))
-        if claims["exp"] < (time.time() if now is None else now):
+        if claims["exp"] <= (time.time() if now is None else now):
             return None
         return UUID(claims["sub"])
     except (ValueError, KeyError, TypeError):
@@ -122,7 +125,14 @@ def get_principal(request: Request, session: Annotated[Session, Depends(get_db_s
             status.HTTP_401_UNAUTHORIZED, "Authentication required.",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    user_id = read_token(header[7:].strip(), settings)
+    token = header[7:].strip()
+    user_id = read_token(token, settings)
+    if user_id and session.scalar(
+        select(RevokedToken.token_hash).where(
+            RevokedToken.token_hash == hashlib.sha256(token.encode()).hexdigest()
+        )
+    ):
+        user_id = None
     user = session.get(User, user_id) if user_id else None
     if user is None or not user.is_active or user.role not in PERMISSIONS:
         raise HTTPException(
@@ -136,8 +146,21 @@ CurrentPrincipal = Annotated[Principal, Depends(get_principal)]
 
 
 def require(permission: str):
-    def dependency(principal: CurrentPrincipal) -> Principal:
+    def dependency(
+        principal: CurrentPrincipal,
+        session: Annotated[Session, Depends(get_db_session)],
+    ) -> Principal:
         if not principal.has(permission):
+            record_audit(
+                session,
+                actor=principal.label,
+                action="authorization.denied",
+                resource_type="permission",
+                resource_id=permission,
+                outcome="denied",
+                user_id=principal.id,
+            )
+            session.commit()
             raise HTTPException(status.HTTP_403_FORBIDDEN, "You do not have permission.")
         return principal
 

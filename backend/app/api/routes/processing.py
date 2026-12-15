@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import Settings
 from app.database.session import get_db_session
-from app.etl import transform_records
+from app.etl import build_gold_datasets, transform_records
 from app.models import (
     DataQualitySnapshot,
     Dataset,
@@ -32,6 +32,8 @@ from app.schemas.processing import (
     TransformationRunRead,
 )
 from app.warehouse import load_transformation_run
+from app.governance_models import LineageEdge
+from app.quality_service import evaluate_configured_rules
 
 logger = logging.getLogger("impactflow.processing")
 router = APIRouter(prefix="/processing", tags=["ETL processing"])
@@ -190,6 +192,30 @@ def run_processing_pipeline(
             session.add(dataset)
             session.flush()
 
+        configured_rules, rule_quarantine_indices = evaluate_configured_rules(
+            session,
+            settings,
+            dataset_key=entry.dataset_name,
+            records=result["silver"],
+            transformation_run_id=run.id,
+            source_name=entry.source_name,
+            actor="service:etl",
+            trigger="etl",
+        )
+        if rule_quarantine_indices:
+            retained = []
+            for index, record in enumerate(result["silver"]):
+                if index in rule_quarantine_indices:
+                    quarantined_record = dict(record)
+                    quarantined_record["_quarantine_reason"] = (
+                        "Failed configured quality rule(s)."
+                    )
+                    result["quarantine"].append(quarantined_record)
+                else:
+                    retained.append(record)
+            result["silver"] = retained
+            result["gold"] = build_gold_datasets(retained)
+
         run_id = str(run.id)
         run.silver_path = _write_json(
             settings.silver_dir, f"{run_id}.json", result["silver"]
@@ -206,18 +232,42 @@ def run_processing_pipeline(
             created_files.append(settings.gold_dir / filename)
 
         report = result["quality_report"]
+        rule_rejected = len(rule_quarantine_indices)
+        if configured_rules:
+            report["configured_quality_rules"] = len(configured_rules)
+            report["quality_rule_rejected_records"] = rule_rejected
+            report["valid_records"] = len(result["silver"])
+            report["invalid_records"] = int(report["invalid_records"]) + rule_rejected
+            report["quality_percentage"] = (
+                round(len(result["silver"]) / len(rows) * 100, 2) if rows else 0
+            )
         run.dataset_id = dataset.id
         entry.dataset_id = dataset.id
         run.records_received = len(rows)
         run.records_processed = len(result["silver"])
-        run.records_rejected = result["records_rejected"]
+        run.records_rejected = result["records_rejected"] + rule_rejected
         run.duplicate_records = report["duplicate_records"]
         run.missing_values = report["missing_values"]
-        run.quality_score = result["quality_score"]
+        run.quality_score = float(report["quality_percentage"])
         run.quality_report = report
         run.gold_files = gold_files
         run.status = "warning" if run.records_rejected else "succeeded"
         run.completed_at = datetime.now(UTC)
+        now = datetime.now(UTC)
+        for source, target, relationship, transformation_name in (
+            (entry.source_name, f"bronze:{entry.dataset_name}", "ingested", "Bronze ingestion"),
+            (f"bronze:{entry.dataset_name}", f"silver:{entry.dataset_name}", "transformed", "standardize_validate"),
+            (f"silver:{entry.dataset_name}", f"gold:{entry.dataset_name}", "aggregated", "Gold summarisation"),
+        ):
+            session.add(LineageEdge(
+                source_dataset_key=source,
+                target_dataset_key=target,
+                relationship=relationship,
+                pipeline_run_id=run.id,
+                transformation_name=transformation_name,
+                execution_timestamp=now,
+                status=run.status,
+            ))
         session.add(
             PipelineRun(
                 pipeline_name="ETL standardisation and validation",

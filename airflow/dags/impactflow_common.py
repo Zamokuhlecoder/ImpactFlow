@@ -12,10 +12,15 @@ def api_base_url() -> str:
 
 
 def api_request(method: str, path: str, **kwargs: Any) -> Any:
+    headers = dict(kwargs.pop("headers", {}))
+    service_token = os.environ.get("IMPACTFLOW_GOVERNANCE_SERVICE_TOKEN")
+    if service_token:
+        headers["X-Governance-Service-Token"] = service_token
     response = requests.request(
         method,
         f"{api_base_url()}/{path.lstrip('/')}",
         timeout=30,
+        headers=headers,
         **kwargs,
     )
     response.raise_for_status()

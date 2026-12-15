@@ -4,17 +4,15 @@ from datetime import UTC, datetime
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-from app.core.config import Settings
-from app.database.base import Base
-from app.main import create_app
 from app.models import DatasetImport, Programme, TransformationRun
 from app.warehouse import load_transformation_run
+from tests.test_business_api import create_test_client
 
 
 def test_silver_load_is_idempotent_and_exposes_warehouse_analytics(tmp_path) -> None:
-    app = create_app(Settings(_env_file=None, database_url="sqlite+pysqlite:///:memory:"))
+    client = create_test_client()
+    app = client.app
     engine = app.state.database_engine
-    Base.metadata.create_all(engine)
     silver_file = tmp_path / "silver.json"
     silver_file.write_text(json.dumps([{
         "beneficiary_id": "B-001",
@@ -58,7 +56,7 @@ def test_silver_load_is_idempotent_and_exposes_warehouse_analytics(tmp_path) -> 
         assert first.records_loaded == 1
         assert second.id == first.id
 
-    with TestClient(app) as client:
+    with client:
         overview = client.get("/api/v1/warehouse/overview")
         provincial = client.get("/api/v1/analytics/provincial-performance")
 

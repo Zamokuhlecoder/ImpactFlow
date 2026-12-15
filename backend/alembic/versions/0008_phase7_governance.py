@@ -24,6 +24,7 @@ TABLES = [
     "governance_policies",
     "access_requests",
     "governance_settings",
+    "data_lineage_edges",
     "audit_events",
 ]
 OLD_ROLES = "role IN ('admin', 'viewer')"

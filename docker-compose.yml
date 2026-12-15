@@ -82,6 +82,7 @@ services:
       AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth
       AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "false"
       IMPACTFLOW_API_BASE_URL: http://host.docker.internal:8000/api/v1
+      IMPACTFLOW_GOVERNANCE_SERVICE_TOKEN: ${IMPACTFLOW_GOVERNANCE_SERVICE_TOKEN:-}
       DBT_HOST: ${DBT_HOST:-db}
       DBT_PORT: ${DBT_PORT:-5432}
       DBT_DATABASE: ${DBT_DATABASE:-impactflow}
@@ -116,6 +117,7 @@ services:
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
       AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth
       IMPACTFLOW_API_BASE_URL: http://host.docker.internal:8000/api/v1
+      IMPACTFLOW_GOVERNANCE_SERVICE_TOKEN: ${IMPACTFLOW_GOVERNANCE_SERVICE_TOKEN:-}
       DBT_HOST: ${DBT_HOST:-db}
       DBT_PORT: ${DBT_PORT:-5432}
       DBT_DATABASE: ${DBT_DATABASE:-impactflow}

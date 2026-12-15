@@ -40,10 +40,16 @@ def _protect(
     token: Annotated[str | None, Header(alias="X-Orchestration-Token")] = None,
 ) -> None:
     configured = _settings(request).orchestration_token
-    if configured and not token:
-        raise HTTPException(status_code=401, detail="An orchestration token is required.")
-    if configured and not hmac.compare_digest(token or "", configured.get_secret_value()):
+    if configured and token and not hmac.compare_digest(
+        token, configured.get_secret_value()
+    ):
         raise HTTPException(status_code=403, detail="The orchestration token is invalid.")
+    if (
+        configured
+        and not token
+        and not request.headers.get("Authorization", "").lower().startswith("bearer ")
+    ):
+        raise HTTPException(status_code=401, detail="An orchestration token is required.")
 
 
 Protection = Annotated[None, Depends(_protect)]

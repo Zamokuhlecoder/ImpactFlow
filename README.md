@@ -8,9 +8,9 @@ ImpactFlow is a staged portfolio project for demonstrating how operational data 
 
 ## Current status
 
-**Current status:** The database-backed overview and Phase 3 imports are available. Phase 4 adds a Pandas standardisation/validation pipeline, local Bronze/Silver/Gold files, quarantine, quality reports, run history, and the ETL Processing page. Phase 5 adds a PostgreSQL-compatible analytical star schema, idempotent Silver-to-warehouse loading, load history, and warehouse-backed programme and provincial analytics. Phase 6 adds Airflow DAG definitions, an optional Airflow REST proxy, orchestration run correlation, and a live orchestration workspace. Docker/Airflow must be started separately; this environment does not include Docker. Only fields present in the supported Silver schemas are loaded; expenditure, assessments, gender, registration dates, and district/municipality remain unavailable until source schemas support them.
+**Current status:** Phases 1-7 are implemented in this repository. Phases 1-3 provide the React foundation, database-backed metadata, authentication and imports. Phase 4 adds Pandas ETL, local medallion files and quarantine; Phase 5 adds the analytical warehouse; and Phase 6 adds Airflow/dbt metadata integration. Phase 7 adds configurable quality rules, rule execution and issue history, lineage, catalogue/ownership metadata, RBAC, audit events, access grants and retention-policy foundations. Pipeline execution, external ingestion and integrations are real only where the existing implementation provides them; start Airflow/PostgreSQL separately and verify database migrations/runtime availability.
 
-**Security:** The demo user is a browser-only identity, not authentication. Sign-out only changes the local browser view; it does not protect the API. Anyone who can reach the API can read, change or delete database records and upload files. Run it only on a trusted local machine with synthetic data; do not expose it to a network or use it for production.
+**Security:** The API supports database-backed users, bearer sessions, role permissions and revoked-session logout. Use synthetic data and keep the service local unless a deployment-specific security review is completed. Phase 7 provides technical governance support for POPIA considerations, but does not assert legal compliance or POPIA certification.
 
 ## Start the frontend
 
@@ -45,6 +45,6 @@ npm test
 
 ## Planned platform architecture
 
-Backend setup, database migrations, file ingestion, connector configuration, worker operation, ETL processing, warehouse loading, orchestration, and synthetic database fixtures are documented in [backend/README.md](backend/README.md) and [airflow/README.md](airflow/README.md). Local PostgreSQL and Airflow can be started with Docker Compose, or the API can use a Neon connection string supplied through a private environment file. The World Bank population lookup is browser-only public-data context, not an ingestion pipeline. Distributed processing, managed object storage, dbt, governance, and Power BI remain later-phase capabilities.
+Backend setup, database migrations, file ingestion, connector configuration, worker operation, ETL processing, warehouse loading, orchestration, governance and synthetic database fixtures are documented in [backend/README.md](backend/README.md) and [airflow/README.md](airflow/README.md). Local PostgreSQL and Airflow can be started with Docker Compose, or the API can use a Neon connection string supplied through a private environment file. The World Bank population lookup is browser-only public-data context, not an ingestion pipeline. Managed object storage and Power BI deployment are not claimed as implemented.
 
 See [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) and [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md) for phase status and diagrams.

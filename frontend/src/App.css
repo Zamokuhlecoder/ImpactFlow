@@ -194,6 +194,37 @@
 .executions-panel .section-heading { align-items: center; margin-bottom: 16px; }
 .table-actions { display: flex; gap: 7px; }.status-filter { min-height: 32px; }
 .table-scroll { width: 100%; overflow-x: auto; scrollbar-color: #51416f #100c20; scrollbar-width: thin; }
+.governance-tabs { display:flex; gap:6px; overflow-x:auto; margin-bottom:16px; padding-bottom:2px; }
+.governance-tabs button { min-height:34px; padding:0 11px; border:1px solid var(--border); border-radius:7px; color:#aaa4bb; background:#100c20; cursor:pointer; white-space:nowrap; }
+.governance-tabs button.active { border-color:rgba(167,139,250,.42); color:#f5f3ff; background:rgba(139,92,246,.16); }
+.governance-metrics { grid-template-columns:repeat(4,minmax(0,1fr)); margin-bottom:16px; }
+.governance-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.governance-grid .panel, .governance-workspace .panel { padding:16px; }
+.governance-grid h2, .governance-workspace h2 { margin:0 0 12px; font-size:14px; }
+.governance-list { display:grid; }
+.governance-list > div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 10px; align-items:center; min-height:48px; border-top:1px solid var(--border); }
+.governance-list span { display:flex; align-items:center; gap:8px; color:#d8d3e8; font-size:11px; }
+.governance-list strong { font-size:11px; }
+.governance-list small { grid-column:1/-1; color:#817a93; font-size:9px; }
+.governance-lineage-list { display:grid; gap:8px; }
+.governance-lineage-list > div { display:grid; grid-template-columns:1fr 1.5fr auto; align-items:center; gap:10px; min-height:54px; padding:8px 12px; border:1px solid var(--border); border-radius:8px; background:#0d091b; }
+.governance-lineage-list span { display:flex; align-items:center; gap:7px; color:#aaa4bb; font-size:10px; }
+.governance-lineage-list strong { color:#ece9fa; font-size:11px; }
+.governance-login { display:grid; max-width:440px; gap:12px; margin:0 auto 18px; padding:22px; }
+.governance-login h2 { margin:0 0 8px; }
+.governance-login p, .governance-hint { color:#918ba2; font-size:11px; line-height:1.55; }
+.governance-login label, .governance-form label { display:grid; gap:6px; color:#aaa4bb; font-size:11px; }
+.governance-login input, .governance-form input, .governance-form select, .governance-form textarea, .governance-filter input, .governance-filter select, .governance-workspace td input, .governance-workspace td select { min-width:0; min-height:34px; padding:7px 9px; border:1px solid var(--border); border-radius:6px; color:#f5f3ff; background:#0d091b; font:inherit; }
+.governance-signout { display:block; margin:0 0 12px auto; border:0; color:#aaa4bb; background:transparent; font:inherit; cursor:pointer; }
+.governance-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.governance-form textarea { min-height:80px; resize:vertical; }
+.governance-wide { grid-column:1/-1; }
+.governance-filter { display:flex; align-items:center; gap:8px; color:#aaa4bb; font-size:11px; }
+.governance-footer { display:flex; align-items:center; gap:8px; margin-top:14px; color:#817a93; font-size:10px; }
+.governance-history { max-height:220px; overflow:auto; margin-top:10px; padding:8px 12px; border-left:2px solid rgba(167,139,250,.35); background:#0d091b; }
+.governance-history p { margin:5px 0; color:#aaa4bb; font-size:10px; line-height:1.5; }
+.governance-workspace .governance-hint { margin:10px 0 0; }
+.governance-workspace td small { display:block; max-width:240px; margin-top:4px; color:#817a93; overflow-wrap:anywhere; }
 .execution-table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
 .execution-table th { height: 34px; padding: 0 9px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); color: #a5a0b8; background: rgba(167,139,250,.035); font-size: 9px; font-weight: 600; }
 .execution-table th button { display: inline-flex; align-items: center; gap: 4px; padding: 4px 0; border: 0; color: inherit; background: none; cursor: pointer; }
@@ -502,6 +533,9 @@
   .architecture-flow-wrap { max-width: 100%; }
   .architecture-run-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .processing-history article { align-items: flex-start; }
+  .governance-form { grid-template-columns:1fr; }
+  .governance-wide { grid-column:auto; }
+  .governance-filter { align-items:flex-start; flex-direction:column; }
 }
 @media (max-width: 480px) {
   .operations-metrics, .quality-metrics { grid-template-columns: 1fr 1fr; }

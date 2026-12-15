@@ -11,6 +11,7 @@ from sqlalchemy import (
     ForeignKey,
     Integer,
     String,
+    UniqueConstraint,
     Uuid,
     event,
 )
@@ -18,7 +19,15 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database.base import Base
 
-DIMENSIONS = ("completeness", "validity", "uniqueness", "consistency", "timeliness", "accuracy")
+DIMENSIONS = (
+    "completeness",
+    "accuracy",
+    "consistency",
+    "uniqueness",
+    "validity",
+    "referential_integrity",
+    "timeliness",
+)
 SEVERITIES = ("low", "medium", "high", "critical")
 ISSUE_STATUSES = ("Open", "Investigating", "In Progress", "Resolved", "Accepted Risk")
 CLASSIFICATIONS = ("public", "internal", "confidential", "restricted")
@@ -223,12 +232,44 @@ class AccessRequest(Base):
     )
 
 
+class DatasetAccessGrant(Base):
+    __tablename__ = "dataset_access_grants"
+
+    id: Mapped[UUID] = _pk()
+    dataset_key: Mapped[str] = mapped_column(String(200), index=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    approved_by: Mapped[str] = mapped_column(String(320))
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+    __table_args__ = (
+        UniqueConstraint("dataset_key", "user_id", name="uq_dataset_access_grants_dataset_user"),
+    )
+
+
 class GovernanceSetting(Base):
     __tablename__ = "governance_settings"
 
     key: Mapped[str] = mapped_column(String(80), primary_key=True)
     value: Mapped[dict[str, object]] = mapped_column(JSON, default=dict)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class LineageEdge(Base):
+    __tablename__ = "data_lineage_edges"
+
+    id: Mapped[UUID] = _pk()
+    source_dataset_key: Mapped[str] = mapped_column(String(200), index=True)
+    target_dataset_key: Mapped[str] = mapped_column(String(200), index=True)
+    relationship: Mapped[str] = mapped_column(String(80))
+    pipeline_run_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("transformation_runs.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    transformation_name: Mapped[str | None] = mapped_column(String(160))
+    execution_timestamp: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_now, index=True
+    )
+    status: Mapped[str] = mapped_column(String(16), default="succeeded")
 
 
 class AuditEvent(Base):
@@ -249,6 +290,14 @@ class AuditEvent(Base):
     __table_args__ = (
         CheckConstraint(_in("outcome", ("success", "denied", "failure")), name="ck_audit_outcome"),
     )
+
+
+class RevokedToken(Base):
+    __tablename__ = "revoked_tokens"
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    revoked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
 @event.listens_for(AuditEvent, "before_update")

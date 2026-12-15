@@ -10,8 +10,23 @@ import pandas as pd
 from app.schemas.domain import Province
 
 RULE_TYPES = (
-    "not_null", "unique", "range", "allowed_values", "regex", "date_not_future", "date_format",
+    "not_null",
+    "unique",
+    "range",
+    "allowed_values",
+    "regex",
+    "date_not_future",
+    "date_format",
     "referential_integrity",
+)
+DIMENSIONS = (
+    "completeness",
+    "accuracy",
+    "consistency",
+    "uniqueness",
+    "validity",
+    "referential_integrity",
+    "timeliness",
 )
 DEFAULT_THRESHOLDS = {"excellent": 95.0, "good": 85.0, "needs_attention": 70.0}
 PROVINCES = list(get_args(Province))
@@ -25,6 +40,7 @@ class RuleResult:
     status: str
     detail: str | None = None
     sample: list[int] = field(default_factory=list)
+    failed_indices: list[int] = field(default_factory=list)
 
     @property
     def pass_rate(self) -> float | None:
@@ -46,10 +62,16 @@ def validate_params(rule_type: str, column: str | None, params: dict[str, object
         raise ValueError(f"Unsupported rule type: {rule_type}.")
     if not column:
         raise ValueError("A column is required.")
-    if rule_type == "allowed_values" and not (
-        params.get("values") or params.get("preset") == "provinces"
-    ):
-        raise ValueError("allowed_values needs 'values' or preset 'provinces'.")
+    if rule_type == "allowed_values":
+        values = params.get("values")
+        if params.get("preset") != "provinces" and (not isinstance(values, list) or not values):
+            raise ValueError(
+                "allowed_values needs a non-empty 'values' list or preset 'provinces'."
+            )
+        if isinstance(values, list) and not all(
+            isinstance(value, (str, int, float)) for value in values
+        ):
+            raise ValueError("allowed_values entries must be strings or numbers.")
     if rule_type == "regex":
         try:
             re.compile(str(params.get("pattern", "")))
@@ -57,18 +79,39 @@ def validate_params(rule_type: str, column: str | None, params: dict[str, object
             raise ValueError("Invalid regular expression.") from None
         if not params.get("pattern"):
             raise ValueError("regex needs a 'pattern'.")
-    if rule_type == "range" and params.get("min") is None and params.get("max") is None:
-        raise ValueError("range needs 'min' and/or 'max'.")
+        if len(str(params["pattern"])) > 256:
+            raise ValueError("regex patterns cannot exceed 256 characters.")
+    if rule_type == "range":
+        if params.get("min") is None and params.get("max") is None:
+            raise ValueError("range needs 'min' and/or 'max'.")
+        try:
+            low = float(params["min"]) if params.get("min") is not None else None
+            high = float(params["max"]) if params.get("max") is not None else None
+        except (TypeError, ValueError):
+            raise ValueError("range bounds must be numeric.") from None
+        if low is not None and high is not None and low > high:
+            raise ValueError("range minimum cannot exceed its maximum.")
     if rule_type == "referential_integrity" and not (
         params.get("reference_dataset") and params.get("reference_column")
     ):
         raise ValueError("referential_integrity needs 'reference_dataset' and 'reference_column'.")
+    if rule_type == "date_format" and (
+        not isinstance(params.get("format"), str) or not params.get("format")
+    ):
+        raise ValueError("date_format needs a non-empty 'format'.")
 
 
 def _result(frame: pd.DataFrame, failed_mask: pd.Series, applicable: pd.Series) -> RuleResult:
     failed = failed_mask & applicable
-    rows = [int(index) + 1 for index in frame.index[failed][:SAMPLE_LIMIT]]
-    return RuleResult(int(applicable.sum()), int(failed.sum()), "pending", sample=rows)
+    indices = [int(index) for index in frame.index[failed]]
+    rows = [index + 1 for index in indices[:SAMPLE_LIMIT]]
+    return RuleResult(
+        int(applicable.sum()),
+        int(failed.sum()),
+        "pending",
+        sample=rows,
+        failed_indices=indices,
+    )
 
 
 def evaluate_rule(
@@ -109,7 +152,8 @@ def evaluate_rule(
         bad = ~series.astype(str).map(lambda value: bool(pattern.fullmatch(value)))
         return _result(frame, bad, present)
     if rule_type in {"date_not_future", "date_format"}:
-        dates = pd.to_datetime(series, errors="coerce", utc=True)
+        date_format = params.get("format") if rule_type == "date_format" else None
+        dates = pd.to_datetime(series, errors="coerce", utc=True, format=date_format)
         bad = dates.isna()
         if rule_type == "date_not_future":
             limit = pd.Timestamp(today or datetime.now(UTC))

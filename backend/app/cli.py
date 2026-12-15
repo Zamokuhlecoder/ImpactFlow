@@ -1,4 +1,5 @@
 import argparse
+import getpass
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import func, select
@@ -17,13 +18,14 @@ from app.models import (
     Organisation,
     PipelineRun,
     Programme,
+    User,
 )
 
 
 def _seed_demo(session: Session) -> None:
     tables = (
         Organisation, Location, Programme, DataSource, Dataset, DatasetImport, PipelineRun,
-        DataQualitySnapshot, IngestionRecord, IngestionJob,
+        DataQualitySnapshot, IngestionRecord, IngestionJob, User,
     )
     if any(session.scalar(select(func.count()).select_from(table)) for table in tables):
         raise SystemExit("Demo seeding requires empty business tables; no changes were made.")
@@ -105,10 +107,42 @@ def _seed_demo(session: Session) -> None:
     print("Synthetic demo records created. No individual beneficiary records were added.")
 
 
+def _create_user(session: Session, email: str, role: str) -> None:
+    normalized_email = email.strip().casefold()
+    if session.scalar(select(User.id).where(User.email == normalized_email)):
+        raise SystemExit("A user with that email already exists.")
+    password = getpass.getpass("Password (minimum 12 characters): ")
+    confirmation = getpass.getpass("Confirm password: ")
+    if len(password) < 12:
+        raise SystemExit("Password must contain at least 12 characters.")
+    if password != confirmation:
+        raise SystemExit("Passwords do not match.")
+    from app.auth import hash_password
+
+    session.add(
+        User(
+            email=normalized_email,
+            password_hash=hash_password(password),
+            role=role,
+            is_active=True,
+        )
+    )
+    session.commit()
+    print(f"Created {role} account {normalized_email}.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="ImpactFlow backend utilities")
-    parser.add_argument("command", choices=["seed-demo"])
-    parser.parse_args()
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    subparsers.add_parser("seed-demo")
+    create_user = subparsers.add_parser("create-user")
+    create_user.add_argument("--email", required=True)
+    create_user.add_argument(
+        "--role",
+        required=True,
+        choices=["admin", "data_owner", "data_steward", "data_engineer", "viewer"],
+    )
+    arguments = parser.parse_args()
     settings = Settings()
     if not settings.database_url:
         raise SystemExit("Set IMPACTFLOW_DATABASE_URL before running this command.")
@@ -116,7 +150,10 @@ def main() -> None:
     engine = create_database_engine(settings.database_url)
     try:
         with Session(engine) as session:
-            _seed_demo(session)
+            if arguments.command == "seed-demo":
+                _seed_demo(session)
+            elif arguments.command == "create-user":
+                _create_user(session, arguments.email, arguments.role)
     finally:
         engine.dispose()
 

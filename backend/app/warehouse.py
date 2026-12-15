@@ -17,12 +17,14 @@ from app.models import (
     DimIndicator,
     DimLocation,
     DimProgramme,
+    DatasetImport,
     FactBeneficiaryParticipation,
     FactProgrammeOutcome,
     Programme,
     TransformationRun,
     WarehouseLoad,
 )
+from app.governance_models import LineageEdge
 
 
 def _key(value: object) -> str:
@@ -144,6 +146,7 @@ def load_transformation_run(
         load.records_received = len(rows)
         loaded = 0
         skipped = 0
+        loaded_tables: set[str] = set()
         for row in rows:
             province = row.get("province")
             programme_name = row.get("programme") or row.get("name")
@@ -183,6 +186,7 @@ def load_transformation_run(
                     participation_count=1,
                 ))
                 loaded += 1
+                loaded_tables.add("fact_beneficiary_participation")
             elif "target_beneficiaries" in row:
                 report_date = datetime.now(UTC).date()
                 date_dim = _date_dimension(session, report_date)
@@ -212,12 +216,27 @@ def load_transformation_run(
                     achievement_percentage=round(actual / target * 100, 2) if target else None,
                 ))
                 loaded += 1
+                loaded_tables.add("fact_programme_outcome")
             else:
                 skipped += 1
         load.records_loaded = loaded
         load.records_skipped = skipped
         load.status = "warning" if skipped else "succeeded"
         load.completed_at = datetime.now(UTC)
+        dataset_import = session.get(DatasetImport, run.dataset_import_id)
+        if dataset_import and loaded:
+            for table_name in sorted(loaded_tables):
+                session.add(
+                    LineageEdge(
+                        source_dataset_key=f"silver:{dataset_import.dataset_name}",
+                        target_dataset_key=f"warehouse:{table_name}",
+                        relationship="loaded_to",
+                        pipeline_run_id=run.id,
+                        transformation_name="Silver-to-warehouse load",
+                        execution_timestamp=load.completed_at,
+                        status=load.status,
+                    )
+                )
         session.commit()
     except (OSError, ValueError, TypeError, SQLAlchemyError) as error:
         session.rollback()

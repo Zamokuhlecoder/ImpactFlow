@@ -1,8 +1,10 @@
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import SecretStr
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.auth import create_token, hash_password
 from app.cli import _seed_demo
 from app.core.config import Settings
 from app.database.base import Base
@@ -20,25 +22,39 @@ from app.models import (
 from app.worker import process_next_job
 
 
-def create_test_client() -> TestClient:
-    app = create_app(
-        Settings(
+def create_test_client(settings: Settings | None = None) -> TestClient:
+    app_settings = settings or Settings(
             _env_file=None,
             database_url="sqlite+pysqlite:///:memory:",
+            auth_secret_key="test-signing-key-with-at-least-32-characters",
         )
-    )
+    if app_settings.auth_secret_key is None:
+        app_settings.auth_secret_key = SecretStr("test-signing-key-with-at-least-32-characters")
+    app = create_app(app_settings)
     engine = app.state.database_engine
     Base.metadata.create_all(engine)
-    return TestClient(app)
+    with Session(engine) as session:
+        admin = User(
+            email="admin@example.test",
+            password_hash=hash_password("test-password-with-12-chars"),
+            role="admin",
+            is_active=True,
+        )
+        session.add(admin)
+        session.commit()
+        token = create_token(admin.id, app.state.settings)
+    client = TestClient(app)
+    client.headers.update({"Authorization": f"Bearer {token}"})
+    return client
 
 
-def test_business_routes_are_available_without_sign_in() -> None:
+def test_business_routes_require_sign_in_and_login_endpoint_is_available() -> None:
     with create_test_client() as client:
-        response = client.get("/api/v1/programmes")
+        response = client.get("/api/v1/programmes", headers={"Authorization": ""})
         login = client.post("/api/v1/auth/login", json={})
 
-    assert response.status_code == 200
-    assert login.status_code == 404
+    assert response.status_code == 401
+    assert login.status_code == 422
 
 
 def test_metadata_management_and_source_relationship() -> None:

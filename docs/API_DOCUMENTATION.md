@@ -34,7 +34,25 @@ Not-ready and unavailable database states return `503`. Connection details are n
 
 ## Access
 
-The API does not enforce authentication or authorization, and sign-in endpoints are not mounted. Anyone who can reach it can read, modify and delete database records and upload files. Use synthetic data only and keep the service on a trusted local machine; do not expose it to a network or deploy it to production. Existing accounts are preserved but cannot be used to sign in.
+Set `IMPACTFLOW_AUTH_SECRET_KEY` and use `POST /api/v1/auth/login` to obtain a bearer token. `GET /api/v1/auth/me` returns the principal role and permissions, and `POST /api/v1/auth/logout` revokes the bearer token. Governance routes enforce permissions for dataset access, quality rule management/runs, metadata changes, issue updates, policies, access grants, audit logs and user administration. Restricted/confidential datasets require an approved grant or `sensitive.view`. Use synthetic data and keep the service within an appropriate trusted boundary.
+
+## Phase 7 governance routes
+
+- `GET /api/v1/governance/quality/overview`, `/quality/scores`, `/quality/datasets`, `/quality/issues`, `/quality/rules`, `/quality/runs`
+- `POST /api/v1/governance/quality/rules`
+- `PUT /api/v1/governance/quality/rules/{rule_id}`
+- `GET /api/v1/governance/quality/rules/{rule_id}/history`
+- `POST /api/v1/governance/quality/run`
+- `PATCH /api/v1/governance/quality/issues/{issue_id}`
+- `GET /api/v1/governance/quality/issues/{issue_id}/history`
+- `GET /api/v1/governance/lineage/datasets/{dataset_id}` and `/lineage/graph/{dataset_id}`
+- `GET /api/v1/governance/catalogue`, `GET /api/v1/governance/catalogue/{dataset_id}`, and `PUT /api/v1/governance/catalogue/{dataset_id}`
+- `GET /api/v1/governance/audit-logs`
+- `GET/POST/PUT /api/v1/governance/policies` and `/policies/{policy_id}`
+- `GET/POST/PATCH /api/v1/governance/access`, `/access-requests`, and `/access-requests/{request_id}`
+- `GET/PATCH /api/v1/governance/users` and `/users/{user_id}`
+
+Quality scores distinguish record failure rates from rule pass rates and return `Insufficient data` when no applicable checks exist. Retention policies report review and deletion eligibility but do not automatically delete datasets. Lineage responses contain only edges recorded from actual ETL, warehouse or manually persisted metadata. These foundations support governance operations and POPIA-aligned controls; they are not legal-compliance or POPIA-certification claims.
 
 ## Business and dashboard routes
 
@@ -92,7 +110,7 @@ Configure named connection references using `IMPACTFLOW_SOURCE_CONNECTIONS` in t
 
 Settings use the `IMPACTFLOW_` environment prefix. Set `IMPACTFLOW_DATABASE_URL` in an uncommitted `.env` file. Standard Neon `postgresql://` URLs (including `sslmode=require`) are normalized to Psycopg 3.
 
-Apply the schema with `python -m alembic upgrade head`. Revision `0001_phase2_domain_schema` creates users, programmes, sources, pipeline runs, quality snapshots, and ingestion records; `0002_database_ingestion_jobs` adds the CSV queue; `0003_phase2_metadata_tables` adds organisations, locations, and datasets; `0004_phase3_imports` adds source details and import history; `0005_phase4_transformations` adds ETL run history. Never run `alembic downgrade` on a shared database without an explicit backup and approval.
+Apply the schema with `python -m alembic upgrade head`. Revisions `0001` through `0010` cover the domain, ingestion, imports, transformations, warehouse, orchestration and Phase 7 governance/access/session tables. Never run `alembic downgrade` on a shared database without an explicit backup and approval.
 
 `python -m app.cli seed-demo` inserts synthetic fixtures only when all business tables are empty; it will not overwrite existing data.
 

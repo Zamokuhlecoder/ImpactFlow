@@ -23,6 +23,7 @@ const LazyPipelineWorkspace = lazy(() => import('./PipelineWorkspace').then(modu
 const LazyQualityWorkspace = lazy(() => import('./QualityWorkspace').then(module => ({ default: module.QualityWorkspace })))
 const LazyWarehouseWorkspace = lazy(() => import('./WarehouseWorkspace').then(module => ({ default: module.WarehouseWorkspace })))
 const LazyOrchestrationWorkspace = lazy(() => import('./OrchestrationWorkspace').then(module => ({ default: module.OrchestrationWorkspace })))
+const LazyGovernanceWorkspace = lazy(() => import('./GovernanceWorkspace').then(module => ({ default: module.GovernanceWorkspace })))
 
 export default function Dashboard({ onSignOut }: { onSignOut: () => void }) {
   const { pathname } = useLocation()
@@ -36,6 +37,7 @@ export default function Dashboard({ onSignOut }: { onSignOut: () => void }) {
   const isOrchestrationWorkspace = pathname === '/orchestration'
   const isOperationalWorkspace = isIngestionWorkspace || isPipelineWorkspace || isAnalyticsWorkspace || isWarehouseWorkspace || isOrchestrationWorkspace
     || pathname === '/data-quality' || pathname === '/data-lake' || pathname === '/data-lineage'
+    || pathname === '/governance' || pathname === '/audit-logs'
   const [demoSnapshot, setDemoSnapshot] = useState(() => createDashboardSnapshot())
   const [seed, setSeed] = useState(2026)
   const [overviewMode, setOverviewMode] = useState<'csv' | 'api'>('api')
@@ -84,6 +86,13 @@ export default function Dashboard({ onSignOut }: { onSignOut: () => void }) {
         queryClient.invalidateQueries({ queryKey: ['orchestration-summary'] }),
         queryClient.invalidateQueries({ queryKey: ['orchestration-dags'] }),
         queryClient.invalidateQueries({ queryKey: ['orchestration-runs'] }),
+        queryClient.invalidateQueries({ queryKey: ['governance-overview'] }),
+        queryClient.invalidateQueries({ queryKey: ['governance-scores'] }),
+        queryClient.invalidateQueries({ queryKey: ['governance-rules'] }),
+        queryClient.invalidateQueries({ queryKey: ['governance-issues'] }),
+        queryClient.invalidateQueries({ queryKey: ['governance-catalogue'] }),
+        queryClient.invalidateQueries({ queryKey: ['governance-policies'] }),
+        queryClient.invalidateQueries({ queryKey: ['governance-audit'] }),
       ])
       setRefreshMessage('Database-backed workspace data refreshed.')
       return
@@ -203,7 +212,9 @@ export default function Dashboard({ onSignOut }: { onSignOut: () => void }) {
                 : isWarehouseWorkspace ? <Suspense fallback={<div className="panel operations-loading">Loading warehouse workspace…</div>}><LazyWarehouseWorkspace /></Suspense>
                   : isOrchestrationWorkspace ? <Suspense fallback={<div className="panel operations-loading">Loading orchestration workspace…</div>}><LazyOrchestrationWorkspace /></Suspense>
                 : pathname === '/data-quality' ? <Suspense fallback={<div className="panel operations-loading">Loading quality workspace…</div>}><LazyQualityWorkspace /></Suspense>
-                  : pathname === '/data-lake' || pathname === '/data-lineage' ? <Suspense fallback={<div className="panel operations-loading">Loading data lineage…</div>}><LazyArchitectureWorkspace page={pathname === '/data-lake' ? 'lake' : 'lineage'} /></Suspense>
+                    : pathname === '/governance' || pathname === '/audit-logs' || pathname === '/data-lineage'
+                      ? <Suspense fallback={<div className="panel operations-loading">Loading governance workspace…</div>}><LazyGovernanceWorkspace initialTab={pathname === '/audit-logs' ? 'Audit' : pathname === '/data-lineage' ? 'Lineage' : 'Overview'} /></Suspense>
+                  : pathname === '/data-lake' ? <Suspense fallback={<div className="panel operations-loading">Loading data lake…</div>}><LazyArchitectureWorkspace page="lake" /></Suspense>
                     : <ModulePage key={pathname} module={currentModule} snapshot={demoSnapshot} search={search} />}
           <footer className="page-footer"><span>© ImpactFlow <span> / </span> Impact Development Foundation</span><span>Built for better data decisions <span>·</span> {pathname === '/' ? (isCsvMode ? 'Browser CSV data' : isApiMode ? 'Database-backed API data' : 'API data unavailable') : isOperationalWorkspace ? 'Database-backed workspace' : 'Module preview'}</span></footer>
         </div>

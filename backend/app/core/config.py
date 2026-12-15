@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 
-from pydantic import BaseModel, Field, SecretStr, model_validator
+from pydantic import BaseModel, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -59,3 +59,10 @@ class Settings(BaseSettings):
     auth_token_ttl_minutes: int = Field(default=480, ge=5, le=10080)
     governance_service_token: SecretStr | None = None
     dbt_project_dir: Path = PROJECT_ROOT / "dbt"
+
+    @field_validator("auth_secret_key")
+    @classmethod
+    def validate_auth_secret_key(cls, value: SecretStr | None) -> SecretStr | None:
+        if value is not None and len(value.get_secret_value()) < 32:
+            raise ValueError("Authentication secret must contain at least 32 characters.")
+        return value

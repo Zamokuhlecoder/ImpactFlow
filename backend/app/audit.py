@@ -10,12 +10,26 @@ _SENSITIVE = ("password", "token", "secret", "authorization", "authorisation")
 
 
 def sanitise(details: dict[str, object] | None) -> dict[str, object]:
-    clean: dict[str, object] = {}
-    for key, value in (details or {}).items():
-        if any(part in key.lower() for part in _SENSITIVE):
-            continue
-        clean[key] = value if isinstance(value, (int, float, bool, type(None))) else str(value)[:300]
-    return clean
+    def clean_value(value: object, depth: int = 0) -> object:
+        if depth > 3:
+            return "[truncated]"
+        if isinstance(value, dict):
+            return {
+                str(key)[:80]: clean_value(item, depth + 1)
+                for key, item in list(value.items())[:20]
+                if not any(part in str(key).lower() for part in _SENSITIVE)
+            }
+        if isinstance(value, (list, tuple)):
+            return [clean_value(item, depth + 1) for item in value[:20]]
+        if isinstance(value, (int, float, bool, type(None))):
+            return value
+        return str(value)[:300]
+
+    return {
+        str(key)[:80]: clean_value(value)
+        for key, value in (details or {}).items()
+        if not any(part in str(key).lower() for part in _SENSITIVE)
+    }
 
 
 def record_audit(

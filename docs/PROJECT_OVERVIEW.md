@@ -19,7 +19,7 @@ The current deliverable includes a React dashboard, FastAPI/PostgreSQL metadata 
 | 4 | ETL engine and medallion data lake | Implemented: one synchronous Pandas standardisation/validation pipeline, local Bronze/Silver/Gold files, quarantine, data quality reports, run history, and frontend workspace |
 | 5 | Warehouse, dbt, and M&E indicators | Not started |
 | 6 | Airflow and pipeline monitoring | Not started |
-| 7 | Data quality and governance | Not started |
+| 7 | Data quality and governance | Implemented in the repository: configurable quality rules, real rule execution, quarantine integration, issue history, lineage, catalogue/ownership metadata, RBAC, audit logs, access grants and retention-policy foundations. Database runtime/migrations must be verified separately. |
 | 8 | Power BI documentation and reporting | Not started |
 | 9 | Azure deployment, CI/CD, and predictive analytics | Not started |
 

@@ -1,0 +1,67 @@
+{
+  "config": "{\"version\":\"5.59\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU06\",\"reportVersionAtImport\":\"5.59\",\"type\":\"SharedResources\"}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"linguisticSchemaSyncVersion\":2,\"settings\":{\"useStylableVisualContainerHeader\":true,\"exportDataMode\":1,\"useEnhancedTooltips\":true}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY24SU06",
+            "path": "BaseThemes/CY24SU06.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": 0,
+      "name": "ExecutiveOverview",
+      "displayName": "Executive Overview",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [],
+      "config": "{\"name\":\"ExecutiveOverview\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":1280,\"height\":720,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Executive Overview\",\"textStyle\":{\"fontWeight\":\"bold\",\"fontSize\":\"28pt\",\"color\":\"#FFFFFF\"}}]}]}}]}}}"
+    },
+    {
+      "id": 1,
+      "name": "MonitoringEvaluation",
+      "displayName": "Monitoring & Evaluation",
+      "filters": "[]",
+      "ordinal": 1,
+      "visualContainers": [],
+      "config": "{\"name\":\"MonitoringEvaluation\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":1280,\"height\":720,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Monitoring & Evaluation\",\"textStyle\":{\"fontWeight\":\"bold\",\"fontSize\":\"28pt\",\"color\":\"#FFFFFF\"}}]}]}}]}}}"
+    },
+    {
+      "id": 2,
+      "name": "FinancialPerformance",
+      "displayName": "Financial Performance",
+      "filters": "[]",
+      "ordinal": 2,
+      "visualContainers": [],
+      "config": "{\"name\":\"FinancialPerformance\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":1280,\"height\":720,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Financial Performance\",\"textStyle\":{\"fontWeight\":\"bold\",\"fontSize\":\"28pt\",\"color\":\"#FFFFFF\"}}]}]}}]}}}"
+    },
+    {
+      "id": 3,
+      "name": "BeneficiaryProgramme",
+      "displayName": "Beneficiary & Programme",
+      "filters": "[]",
+      "ordinal": 3,
+      "visualContainers": [],
+      "config": "{\"name\":\"BeneficiaryProgramme\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":1280,\"height\":720,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Beneficiary & Programme\",\"textStyle\":{\"fontWeight\":\"bold\",\"fontSize\":\"28pt\",\"color\":\"#FFFFFF\"}}]}]}}]}}}"
+    },
+    {
+      "id": 4,
+      "name": "DataQualityGovernance",
+      "displayName": "Data Quality & Governance",
+      "filters": "[]",
+      "ordinal": 4,
+      "visualContainers": [],
+      "config": "{\"name\":\"DataQualityGovernance\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":1280,\"height\":720,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Data Quality & Governance\",\"textStyle\":{\"fontWeight\":\"bold\",\"fontSize\":\"28pt\",\"color\":\"#FFFFFF\"}}]}]}}]}}}"
+    }
+  ]
+}

@@ -18,6 +18,12 @@ Do not trigger Power BI refresh before the warehouse and Gold datasets are ready
 
 Desktop refresh uses the current user's Power BI credentials and is suitable for development only. It does not prove that scheduled refresh is operational.
 
+Open `ImpactFlow.pbip` in Power BI Desktop, then select **Refresh** only after
+the PostgreSQL warehouse is available. The project defaults to
+`localhost/impactflow/public`; change the `Server`, `Database` and `Schema`
+expressions only in the local Power BI model. Authentication is prompted by
+Power BI and must not be committed.
+
 ## Power BI Service
 
 Scheduled refresh requires an approved tenant, workspace, dataset, gateway and service credentials. Configure a dedicated PostgreSQL read-only role. Store credentials in the gateway or Service, never in frontend code or source control.

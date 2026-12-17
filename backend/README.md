@@ -65,10 +65,12 @@ embedding and report links are deliberately reported as not configured until
 an authorised tenant, workspace, gateway, licence and credentials exist.
 `POST /api/v1/bi/refresh/trigger` returns `503` rather than claiming success.
 
-Power BI source assets are in [`../powerbi/`](../powerbi/). They contain
-parameterised PostgreSQL queries, DAX measures, semantic-model metadata and
-report specifications. A `.pbix` is not generated in this repository because
-Power BI Desktop is not available in the development environment.
+Power BI source assets are in [`../powerbi/`](../powerbi/). The runnable
+`ImpactFlow.pbip` project contains the five report pages and a semantic model
+with parameterised PostgreSQL partitions, DAX measures and report specifications.
+Power BI Desktop project opening is validated locally. A live database refresh
+requires PostgreSQL to be running and authenticated through the Power BI
+credential prompt.
 
 ### Configure external sources
 

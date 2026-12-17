@@ -4,6 +4,11 @@
 
 Use a star schema. Dimensions filter facts in one direction; facts do not filter dimensions.
 
+`ImpactFlow.SemanticModel/model.bim` is the TMSL source used by the runnable
+`ImpactFlow.pbip` project. `build_model.py` regenerates it from the repository's
+source `model.bim`, adds PostgreSQL partition sources, curated reporting views,
+DAX measures, cardinality metadata and hierarchies.
+
 ### Dimensions
 
 - `dim_date`: date key, full date, day, month, month name, quarter and year.
@@ -55,6 +60,10 @@ Use these views for report visuals:
 - `bi_v_refresh_status`
 
 The beneficiary view aggregates participation at programme + province + date level and does not expose beneficiary IDs. Hide technical keys and the beneficiary dimension where reports are authorised only for aggregate analysis.
+
+The project uses `Server`, `Database` and `Schema` M expressions. Defaults are
+`localhost`, `impactflow` and `public`. Database credentials are prompted by
+Power BI Desktop and are never stored in the project.
 
 ## Field formatting
 

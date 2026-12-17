@@ -28,7 +28,7 @@ flowchart LR
 
 ## Intended evolution
 
-The architecture below is a target, not a description of currently working services. Transformation, shared storage, orchestration, warehouse, and reporting components are planned.
+The architecture below distinguishes implemented repository components from external services that require separate configuration. Phase 8 adds PostgreSQL reporting views and Power BI source assets, but Power BI Desktop, Service, gateway and embedding remain external dependencies.
 
 ```mermaid
 flowchart LR
@@ -38,7 +38,7 @@ flowchart LR
     T --> SI[Silver curated data - planned]
     SI --> D[dbt warehouse models - planned]
     D --> G[Gold reporting datasets - planned]
-    G --> BI[Power BI - planned]
+    G --> BI[Power BI source assets - external deployment]
     API[FastAPI - implemented API] <--> PG[(PostgreSQL / Neon)]
     FE[React Overview] --> API
     O[Airflow orchestration - planned] --> I
@@ -47,7 +47,7 @@ flowchart LR
 
 ## Frontend organization
 
-- `frontend/src/components/`: reusable dashboard, navigation, KPI, charts, demo execution table, and module preview components.
+- `frontend/src/components/`: reusable dashboard, navigation, KPI, charts, operational workspaces, and module preview components.
 - `frontend/src/data/`: seeded synthetic dashboard generator, navigation definitions, and focused tests.
 - `frontend/src/services/`: Axios client and dashboard API mapping.
 - `frontend/src/types/`: dashboard data contracts.

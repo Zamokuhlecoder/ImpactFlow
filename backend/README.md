@@ -43,6 +43,33 @@ cd backend
 .\.venv\Scripts\python.exe -m alembic upgrade head
 ```
 
+### Phase 8 Business Intelligence
+
+The Phase 8 migration adds curated PostgreSQL views for programme performance,
+aggregated beneficiary participation, financial facts, quality metrics and
+warehouse refresh readiness. Apply `0011_phase8_power_bi_views` with
+`alembic upgrade head`.
+
+BI metadata endpoints:
+
+- `GET /api/v1/bi/reports`
+- `GET /api/v1/bi/reports/{report_id}`
+- `GET /api/v1/bi/datasets`
+- `GET /api/v1/bi/refresh/status`
+- `GET /api/v1/bi/refresh/history`
+- `POST /api/v1/bi/refresh/trigger`
+- `GET /api/v1/bi/metrics/summary`
+
+The report catalog and metrics are database-backed. Power BI Service refresh,
+embedding and report links are deliberately reported as not configured until
+an authorised tenant, workspace, gateway, licence and credentials exist.
+`POST /api/v1/bi/refresh/trigger` returns `503` rather than claiming success.
+
+Power BI source assets are in [`../powerbi/`](../powerbi/). They contain
+parameterised PostgreSQL queries, DAX measures, semantic-model metadata and
+report specifications. A `.pbix` is not generated in this repository because
+Power BI Desktop is not available in the development environment.
+
 ### Configure external sources
 
 Set `IMPACTFLOW_SOURCE_CONNECTIONS` in the private root `.env` to a JSON object of named connections, then restart the API. For example (replace all placeholders; never commit credentials):

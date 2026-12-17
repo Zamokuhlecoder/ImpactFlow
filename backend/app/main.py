@@ -1,21 +1,19 @@
-from contextlib import asynccontextmanager
-from datetime import UTC, datetime
 import hashlib
 import hmac
+from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 from typing import cast
 from uuid import UUID
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from sqlalchemy import Engine
-from sqlalchemy import select
+from sqlalchemy import Engine, select
 from sqlalchemy.orm import sessionmaker
 
-from app.audit import record_audit
-from app.auth import PERMISSIONS, Principal, read_token
-from app.governance_models import CatalogueEntry, DatasetAccessGrant, RevokedToken
+from app.api.routes.bi import router as bi_router
 from app.api.routes.business import router as business_router
+from app.api.routes.governance import router as governance_router
 from app.api.routes.health import router as health_router
 from app.api.routes.imports import router as imports_router
 from app.api.routes.ingestion import router as ingestion_router
@@ -24,9 +22,11 @@ from app.api.routes.orchestration import router as orchestration_router
 from app.api.routes.processing import router as processing_router
 from app.api.routes.warehouse import analytics_router
 from app.api.routes.warehouse import router as warehouse_router
-from app.api.routes.governance import router as governance_router
+from app.audit import record_audit
+from app.auth import PERMISSIONS, Principal, read_token
 from app.core.config import Settings
 from app.database.session import create_database_engine
+from app.governance_models import CatalogueEntry, DatasetAccessGrant, RevokedToken
 from app.models import DatasetImport, User
 
 
@@ -36,10 +36,16 @@ def _required_permission(path: str, method: str, api_prefix: str) -> str:
         return ""
     if relative.startswith("orchestration/"):
         return "pipeline.execute" if method == "POST" else "dataset.view"
+    if relative.startswith("bi/refresh/trigger"):
+        return "pipeline.execute"
     if "beneficiary-participation" in relative:
         return "sensitive.view"
     if relative.startswith("processing/"):
-        return "pipeline.execute" if method == "POST" and relative == "processing/runs" else "dataset.view"
+        return (
+            "pipeline.execute"
+            if method == "POST" and relative == "processing/runs"
+            else "dataset.view"
+        )
     if relative in {"imports", "ingestions"} or relative.startswith(("imports/", "ingestions/")):
         return "dataset.view" if method == "GET" else "dataset.upload"
     if relative.startswith("data-quality/"):
@@ -287,6 +293,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(metadata_router, prefix=app_settings.api_prefix)
     app.include_router(orchestration_router, prefix=app_settings.api_prefix)
     app.include_router(governance_router, prefix=app_settings.api_prefix)
+    app.include_router(bi_router, prefix=app_settings.api_prefix)
     return app
 
 

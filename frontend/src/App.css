@@ -331,6 +331,16 @@
 .module-empty { display: flex; min-height: 190px; align-items: center; justify-content: center; flex-direction: column; text-align: center; }.module-empty > span { display: grid; width: 45px; height: 45px; place-items: center; margin-bottom: 12px; border-radius: 12px; color: #a78bfa; background: rgba(139,92,246,.12); }.module-empty strong { color: #e9e5f5; font-size: 12px; }.module-empty p { color: #a5a0b8; font-size: 10px; }
 .settings-preview { margin-top: 18px; }.settings-preview > div { display: flex; justify-content: space-between; gap: 15px; padding: 13px 0; border-bottom: 1px solid var(--border); color: #a5a0b8; font-size: 11px; }.settings-preview strong { color: #e9e5f5; font-weight: 550; text-align: right; }.settings-preview p { margin-top: 15px; color: #a5a0b8; font-size: 10px; }
 .report-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 24px; }.report-grid > div { display: flex; min-width: 0; min-height: 145px; flex-direction: column; gap: 9px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: #151027; }.report-grid strong { color: #e9e5f5; font-size: 11px; line-height: 1.4; }.report-grid small { flex: 1; color: #a5a0b8; font-size: 10px; }
+.bi-report-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; }
+.bi-report-card { display: flex; min-width: 0; min-height: 180px; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: #151027; }
+.bi-report-card strong { color: #e9e5f5; font-size: 12px; }
+.bi-report-card p { flex: 1; margin: 0; color: #a5a0b8; font-size: 10px; line-height: 1.5; }
+.bi-report-card small { color: #8d879f; font-size: 9px; line-height: 1.4; }
+.bi-report-category { color: #a78bfa; font-size: 9px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+.bi-refresh-sequence { display: grid; gap: 6px; margin: 14px 0; }
+.bi-refresh-sequence div { display: flex; align-items: center; gap: 8px; color: #b8b2c7; font-size: 10px; }
+.bi-refresh-sequence span { color: #a78bfa; font-size: 9px; font-weight: 700; }
+.bi-datasets { padding: 20px; }
 .mobile-only, .mobile-nav-trigger, .mobile-backdrop { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
 .page-enter { animation: page-in 320ms ease both; }.entrance-card { animation: page-in 400ms ease both; }

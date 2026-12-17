@@ -54,6 +54,20 @@ Set `IMPACTFLOW_AUTH_SECRET_KEY` and use `POST /api/v1/auth/login` to obtain a b
 
 Quality scores distinguish record failure rates from rule pass rates and return `Insufficient data` when no applicable checks exist. Retention policies report review and deletion eligibility but do not automatically delete datasets. Lineage responses contain only edges recorded from actual ETL, warehouse or manually persisted metadata. These foundations support governance operations and POPIA-aligned controls; they are not legal-compliance or POPIA-certification claims.
 
+## Phase 8 Business Intelligence routes
+
+- `GET /api/v1/bi/reports` and `/reports/{report_id}` return report metadata.
+- `GET /api/v1/bi/datasets` returns curated reporting-source metadata.
+- `GET /api/v1/bi/refresh/status` reports warehouse readiness and whether a Power BI Service integration is configured.
+- `GET /api/v1/bi/refresh/history` returns warehouse-load history and any configured Power BI refresh history.
+- `POST /api/v1/bi/refresh/trigger` returns `503` until a Power BI Service integration is configured.
+- `GET /api/v1/bi/metrics/summary` returns database-derived programme, financial and quality metrics.
+
+The report catalog is metadata, not a claim that a report has been published.
+Power BI refresh history remains empty until the actual Service confirms a
+refresh. Use the source assets in `powerbi/` to build and validate reports in
+Power BI Desktop.
+
 ## Business and dashboard routes
 
 | Method | Route | Purpose |
@@ -110,7 +124,7 @@ Configure named connection references using `IMPACTFLOW_SOURCE_CONNECTIONS` in t
 
 Settings use the `IMPACTFLOW_` environment prefix. Set `IMPACTFLOW_DATABASE_URL` in an uncommitted `.env` file. Standard Neon `postgresql://` URLs (including `sslmode=require`) are normalized to Psycopg 3.
 
-Apply the schema with `python -m alembic upgrade head`. Revisions `0001` through `0010` cover the domain, ingestion, imports, transformations, warehouse, orchestration and Phase 7 governance/access/session tables. Never run `alembic downgrade` on a shared database without an explicit backup and approval.
+Apply the schema with `python -m alembic upgrade head`. Revisions `0001` through `0011` cover the domain, ingestion, imports, transformations, warehouse, orchestration, Phase 7 governance/access/session tables and Phase 8 curated reporting views. Never run `alembic downgrade` on a shared database without an explicit backup and approval.
 
 `python -m app.cli seed-demo` inserts synthetic fixtures only when all business tables are empty; it will not overwrite existing data.
 

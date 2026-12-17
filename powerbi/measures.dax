@@ -1,0 +1,121 @@
+// Beneficiary measures
+Total Beneficiaries =
+DISTINCTCOUNT(dim_beneficiary[beneficiary_id])
+
+Total Participation =
+SUM(fact_beneficiary_participation[participation_count])
+
+Programme Attendance =
+CALCULATE(
+    [Total Participation],
+    fact_beneficiary_participation[attendance_status] = "Attended"
+)
+
+Programme Completion =
+CALCULATE(
+    [Total Participation],
+    fact_beneficiary_participation[attendance_status] = "Completed"
+)
+
+Active Beneficiaries =
+DISTINCTCOUNT(dim_beneficiary[beneficiary_id])
+
+// Programme performance measures
+Total Programmes =
+DISTINCTCOUNT(dim_programme[programme_id])
+
+Total Indicators =
+DISTINCTCOUNT(dim_indicator[indicator_id])
+
+Total Target =
+SUM(fact_programme_outcomes[target_value])
+
+Total Actual =
+SUM(fact_programme_outcomes[actual_value])
+
+Achievement Percentage =
+DIVIDE([Total Actual], [Total Target], 0) * 100
+
+Programme Performance Status =
+SWITCH(
+    TRUE(),
+    [Total Target] = 0, "Target unavailable",
+    [Achievement Percentage] >= 100, "On target",
+    "Below target"
+)
+
+// Financial measures
+Total Budget =
+SUM(fact_expenditure[budget_amount])
+
+Actual Expenditure =
+SUM(fact_expenditure[actual_expenditure])
+
+Remaining Budget =
+[Total Budget] - [Actual Expenditure]
+
+Budget Utilisation Percentage =
+DIVIDE([Actual Expenditure], [Total Budget], 0) * 100
+
+// Data quality measures
+Overall Data Quality Score =
+DIVIDE(
+    SUM(bi_v_quality_summary[records_evaluated])
+        - SUM(bi_v_quality_summary[records_failed]),
+    SUM(bi_v_quality_summary[records_evaluated]),
+    BLANK()
+) * 100
+
+Total Datasets =
+DISTINCTCOUNT(bi_v_quality_summary[dataset_key])
+
+Failed Validation Checks =
+SUM(bi_v_quality_summary[failed_checks])
+
+Open Quality Issues =
+CALCULATE(
+    COUNTROWS(bi_v_quality_issues),
+    bi_v_quality_issues[status] IN {"Open", "Investigating", "In Progress"}
+)
+
+Rejected Records =
+SUM(bi_v_quality_summary[records_failed])
+
+Data Quality Pass Rate =
+DIVIDE(
+    SUM(bi_v_quality_summary[validation_checks])
+        - [Failed Validation Checks],
+    SUM(bi_v_quality_summary[validation_checks]),
+    BLANK()
+) * 100
+
+// Time intelligence
+Monthly Participation =
+CALCULATE([Total Participation], DATESMTD(dim_date[full_date]))
+
+Quarterly Performance =
+DIVIDE(
+    CALCULATE([Total Actual], DATESQTD(dim_date[full_date])),
+    CALCULATE([Total Target], DATESQTD(dim_date[full_date])),
+    0
+) * 100
+
+Year-to-Date Expenditure =
+CALCULATE([Actual Expenditure], DATESYTD(dim_date[full_date]))
+
+Year-over-Year Performance =
+DIVIDE(
+    [Achievement Percentage]
+        - CALCULATE(
+            [Achievement Percentage],
+            SAMEPERIODLASTYEAR(dim_date[full_date])
+        ),
+    CALCULATE(
+        [Achievement Percentage],
+        SAMEPERIODLASTYEAR(dim_date[full_date])
+    ),
+    0
+) * 100
+
+Monthly Programme Outcomes =
+CALCULATE([Total Actual], DATESMTD(dim_date[full_date]))

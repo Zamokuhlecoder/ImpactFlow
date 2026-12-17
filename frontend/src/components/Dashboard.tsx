@@ -17,6 +17,7 @@ import { Topbar } from './Topbar'
 const LazyDashboardCharts = lazy(() => import('./DashboardCharts'))
 const LazyAnalyticsWorkspace = lazy(() => import('./AnalyticsWorkspace').then(module => ({ default: module.AnalyticsWorkspace })))
 const LazyArchitectureWorkspace = lazy(() => import('./ArchitectureWorkspace').then(module => ({ default: module.ArchitectureWorkspace })))
+const LazyBiWorkspace = lazy(() => import('./BiWorkspace').then(module => ({ default: module.BiWorkspace })))
 const LazyDataProcessingWorkspace = lazy(() => import('./DataProcessingWorkspace').then(module => ({ default: module.DataProcessingWorkspace })))
 const LazyIngestionWorkspace = lazy(() => import('./IngestionWorkspace').then(module => ({ default: module.IngestionWorkspace })))
 const LazyPipelineWorkspace = lazy(() => import('./PipelineWorkspace').then(module => ({ default: module.PipelineWorkspace })))
@@ -35,9 +36,10 @@ export default function Dashboard({ onSignOut }: { onSignOut: () => void }) {
   const isAnalyticsWorkspace = pathname === '/analytics'
   const isWarehouseWorkspace = pathname === '/data-warehouse'
   const isOrchestrationWorkspace = pathname === '/orchestration'
+  const isBiWorkspace = pathname === '/reports'
   const isOperationalWorkspace = isIngestionWorkspace || isPipelineWorkspace || isAnalyticsWorkspace || isWarehouseWorkspace || isOrchestrationWorkspace
     || pathname === '/data-quality' || pathname === '/data-lake' || pathname === '/data-lineage'
-    || pathname === '/governance' || pathname === '/audit-logs'
+    || pathname === '/governance' || pathname === '/audit-logs' || isBiWorkspace
   const [demoSnapshot, setDemoSnapshot] = useState(() => createDashboardSnapshot())
   const [seed, setSeed] = useState(2026)
   const [overviewMode, setOverviewMode] = useState<'csv' | 'api'>('api')
@@ -93,6 +95,10 @@ export default function Dashboard({ onSignOut }: { onSignOut: () => void }) {
         queryClient.invalidateQueries({ queryKey: ['governance-catalogue'] }),
         queryClient.invalidateQueries({ queryKey: ['governance-policies'] }),
         queryClient.invalidateQueries({ queryKey: ['governance-audit'] }),
+        queryClient.invalidateQueries({ queryKey: ['bi-reports'] }),
+        queryClient.invalidateQueries({ queryKey: ['bi-datasets'] }),
+        queryClient.invalidateQueries({ queryKey: ['bi-refresh-status'] }),
+        queryClient.invalidateQueries({ queryKey: ['bi-metrics-summary'] }),
       ])
       setRefreshMessage('Database-backed workspace data refreshed.')
       return
@@ -127,7 +133,9 @@ export default function Dashboard({ onSignOut }: { onSignOut: () => void }) {
     ? new Date(dashboardQuery.dataUpdatedAt)
     : demoLastUpdated
   const apiFailure = dashboardQuery.isError
-  const demoNotice = pathname !== '/'
+  const demoNotice = pathname === '/reports'
+    ? 'Report catalog and refresh status are API-backed. Power BI Service embedding and automated refresh are not configured.'
+    : pathname !== '/'
     ? 'This module is a non-operational preview. Only Overview currently reads database-backed API data.'
     : isApiMode
       ? apiFailure
@@ -211,6 +219,7 @@ export default function Dashboard({ onSignOut }: { onSignOut: () => void }) {
               : isAnalyticsWorkspace ? <Suspense fallback={<div className="panel operations-loading">Loading analytics workspace…</div>}><LazyAnalyticsWorkspace days={days} /></Suspense>
                 : isWarehouseWorkspace ? <Suspense fallback={<div className="panel operations-loading">Loading warehouse workspace…</div>}><LazyWarehouseWorkspace /></Suspense>
                   : isOrchestrationWorkspace ? <Suspense fallback={<div className="panel operations-loading">Loading orchestration workspace…</div>}><LazyOrchestrationWorkspace /></Suspense>
+                    : isBiWorkspace ? <Suspense fallback={<div className="panel operations-loading">Loading BI workspace…</div>}><LazyBiWorkspace /></Suspense>
                 : pathname === '/data-quality' ? <Suspense fallback={<div className="panel operations-loading">Loading quality workspace…</div>}><LazyQualityWorkspace /></Suspense>
                     : pathname === '/governance' || pathname === '/audit-logs' || pathname === '/data-lineage'
                       ? <Suspense fallback={<div className="panel operations-loading">Loading governance workspace…</div>}><LazyGovernanceWorkspace initialTab={pathname === '/audit-logs' ? 'Audit' : pathname === '/data-lineage' ? 'Lineage' : 'Overview'} /></Suspense>

@@ -20,7 +20,7 @@ The current deliverable includes a React dashboard, FastAPI/PostgreSQL metadata 
 | 5 | Warehouse, dbt, and M&E indicators | Not started |
 | 6 | Airflow and pipeline monitoring | Not started |
 | 7 | Data quality and governance | Implemented in the repository: configurable quality rules, real rule execution, quarantine integration, issue history, lineage, catalogue/ownership metadata, RBAC, audit logs, access grants and retention-policy foundations. Database runtime/migrations must be verified separately. |
-| 8 | Power BI documentation and reporting | Not started |
+| 8 | Power BI documentation and reporting | Implemented as repository assets and API metadata; external Power BI tenant, gateway and Service deployment require separate configuration |
 | 9 | Azure deployment, CI/CD, and predictive analytics | Not started |
 
 Phase 4 has one built-in pipeline and local filesystem layer storage; it does not include scheduled/distributed execution, object storage, or a full warehouse. Later phases require approval before implementation. Integration names in the roadmap describe intended work only. Confirm database connectivity and migrations separately in each configured environment.

@@ -1,0 +1,145 @@
+{
+  "name": "ImpactFlow",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-ZA",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "dim_date",
+        "columns": [
+          {"name": "date_key", "dataType": "int64", "sourceColumn": "date_key", "isHidden": true},
+          {"name": "full_date", "dataType": "dateTime", "sourceColumn": "full_date", "dataCategory": "Time"},
+          {"name": "day", "dataType": "int64", "sourceColumn": "day"},
+          {"name": "month", "dataType": "int64", "sourceColumn": "month"},
+          {"name": "month_name", "dataType": "string", "sourceColumn": "month_name"},
+          {"name": "quarter", "dataType": "int64", "sourceColumn": "quarter"},
+          {"name": "year", "dataType": "int64", "sourceColumn": "year"}
+        ]
+      },
+      {
+        "name": "dim_programme",
+        "columns": [
+          {"name": "programme_key", "dataType": "int64", "sourceColumn": "programme_key", "isHidden": true},
+          {"name": "programme_id", "dataType": "string", "sourceColumn": "programme_id"},
+          {"name": "programme_name", "dataType": "string", "sourceColumn": "programme_name"},
+          {"name": "programme_category", "dataType": "string", "sourceColumn": "programme_category"},
+          {"name": "programme_status", "dataType": "string", "sourceColumn": "programme_status"}
+        ]
+      },
+      {
+        "name": "dim_location",
+        "columns": [
+          {"name": "location_key", "dataType": "int64", "sourceColumn": "location_key", "isHidden": true},
+          {"name": "province", "dataType": "string", "sourceColumn": "province"},
+          {"name": "district", "dataType": "string", "sourceColumn": "district"},
+          {"name": "municipality", "dataType": "string", "sourceColumn": "municipality"},
+          {"name": "location_name", "dataType": "string", "sourceColumn": "location_name"}
+        ]
+      },
+      {
+        "name": "dim_beneficiary",
+        "columns": [
+          {"name": "beneficiary_key", "dataType": "int64", "sourceColumn": "beneficiary_key", "isHidden": true},
+          {"name": "beneficiary_id", "dataType": "string", "sourceColumn": "beneficiary_id", "isHidden": true},
+          {"name": "gender", "dataType": "string", "sourceColumn": "gender"},
+          {"name": "age_group", "dataType": "string", "sourceColumn": "age_group"},
+          {"name": "province", "dataType": "string", "sourceColumn": "province"},
+          {"name": "registration_date", "dataType": "dateTime", "sourceColumn": "registration_date"}
+        ]
+      },
+      {
+        "name": "dim_indicator",
+        "columns": [
+          {"name": "indicator_key", "dataType": "int64", "sourceColumn": "indicator_key", "isHidden": true},
+          {"name": "indicator_id", "dataType": "string", "sourceColumn": "indicator_id"},
+          {"name": "indicator_name", "dataType": "string", "sourceColumn": "indicator_name"},
+          {"name": "indicator_category", "dataType": "string", "sourceColumn": "indicator_category"},
+          {"name": "measurement_unit", "dataType": "string", "sourceColumn": "measurement_unit"},
+          {"name": "description", "dataType": "string", "sourceColumn": "description"}
+        ]
+      },
+      {
+        "name": "dim_organisation",
+        "columns": [
+          {"name": "organisation_key", "dataType": "int64", "sourceColumn": "organisation_key", "isHidden": true},
+          {"name": "organisation_id", "dataType": "string", "sourceColumn": "organisation_id"},
+          {"name": "organisation_name", "dataType": "string", "sourceColumn": "organisation_name"},
+          {"name": "organisation_type", "dataType": "string", "sourceColumn": "organisation_type"}
+        ]
+      },
+      {
+        "name": "fact_beneficiary_participation",
+        "columns": [
+          {"name": "participation_key", "dataType": "int64", "sourceColumn": "participation_key", "isHidden": true},
+          {"name": "beneficiary_key", "dataType": "int64", "sourceColumn": "beneficiary_key", "isHidden": true},
+          {"name": "programme_key", "dataType": "int64", "sourceColumn": "programme_key", "isHidden": true},
+          {"name": "location_key", "dataType": "int64", "sourceColumn": "location_key", "isHidden": true},
+          {"name": "date_key", "dataType": "int64", "sourceColumn": "date_key", "isHidden": true},
+          {"name": "participation_count", "dataType": "int64", "sourceColumn": "participation_count"},
+          {"name": "attendance_status", "dataType": "string", "sourceColumn": "attendance_status"}
+        ]
+      },
+      {
+        "name": "fact_programme_outcomes",
+        "columns": [
+          {"name": "outcome_key", "dataType": "int64", "sourceColumn": "outcome_key", "isHidden": true},
+          {"name": "programme_key", "dataType": "int64", "sourceColumn": "programme_key", "isHidden": true},
+          {"name": "location_key", "dataType": "int64", "sourceColumn": "location_key", "isHidden": true},
+          {"name": "indicator_key", "dataType": "int64", "sourceColumn": "indicator_key", "isHidden": true},
+          {"name": "date_key", "dataType": "int64", "sourceColumn": "date_key", "isHidden": true},
+          {"name": "baseline_value", "dataType": "double", "sourceColumn": "baseline_value"},
+          {"name": "target_value", "dataType": "double", "sourceColumn": "target_value"},
+          {"name": "actual_value", "dataType": "double", "sourceColumn": "actual_value"},
+          {"name": "achievement_percentage", "dataType": "double", "sourceColumn": "achievement_percentage"}
+        ]
+      },
+      {
+        "name": "fact_expenditure",
+        "columns": [
+          {"name": "expenditure_key", "dataType": "int64", "sourceColumn": "expenditure_key", "isHidden": true},
+          {"name": "programme_key", "dataType": "int64", "sourceColumn": "programme_key", "isHidden": true},
+          {"name": "organisation_key", "dataType": "int64", "sourceColumn": "organisation_key", "isHidden": true},
+          {"name": "location_key", "dataType": "int64", "sourceColumn": "location_key", "isHidden": true},
+          {"name": "date_key", "dataType": "int64", "sourceColumn": "date_key", "isHidden": true},
+          {"name": "budget_amount", "dataType": "double", "sourceColumn": "budget_amount", "formatString": "R #,0.00"},
+          {"name": "actual_expenditure", "dataType": "double", "sourceColumn": "actual_expenditure", "formatString": "R #,0.00"},
+          {"name": "remaining_budget", "dataType": "double", "sourceColumn": "remaining_budget", "formatString": "R #,0.00"}
+        ]
+      },
+      {
+        "name": "fact_assessments",
+        "columns": [
+          {"name": "assessment_key", "dataType": "int64", "sourceColumn": "assessment_key", "isHidden": true},
+          {"name": "beneficiary_key", "dataType": "int64", "sourceColumn": "beneficiary_key", "isHidden": true},
+          {"name": "programme_key", "dataType": "int64", "sourceColumn": "programme_key", "isHidden": true},
+          {"name": "indicator_key", "dataType": "int64", "sourceColumn": "indicator_key", "isHidden": true},
+          {"name": "date_key", "dataType": "int64", "sourceColumn": "date_key", "isHidden": true},
+          {"name": "assessment_score", "dataType": "double", "sourceColumn": "assessment_score"},
+          {"name": "assessment_type", "dataType": "string", "sourceColumn": "assessment_type"}
+        ]
+      }
+    ],
+    "relationships": [
+      {"name":"participation_beneficiary","fromTable":"fact_beneficiary_participation","fromColumn":"beneficiary_key","toTable":"dim_beneficiary","toColumn":"beneficiary_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"participation_programme","fromTable":"fact_beneficiary_participation","fromColumn":"programme_key","toTable":"dim_programme","toColumn":"programme_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"participation_location","fromTable":"fact_beneficiary_participation","fromColumn":"location_key","toTable":"dim_location","toColumn":"location_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"participation_date","fromTable":"fact_beneficiary_participation","fromColumn":"date_key","toTable":"dim_date","toColumn":"date_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"outcome_programme","fromTable":"fact_programme_outcomes","fromColumn":"programme_key","toTable":"dim_programme","toColumn":"programme_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"outcome_location","fromTable":"fact_programme_outcomes","fromColumn":"location_key","toTable":"dim_location","toColumn":"location_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"outcome_indicator","fromTable":"fact_programme_outcomes","fromColumn":"indicator_key","toTable":"dim_indicator","toColumn":"indicator_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"outcome_date","fromTable":"fact_programme_outcomes","fromColumn":"date_key","toTable":"dim_date","toColumn":"date_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"expenditure_programme","fromTable":"fact_expenditure","fromColumn":"programme_key","toTable":"dim_programme","toColumn":"programme_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"expenditure_organisation","fromTable":"fact_expenditure","fromColumn":"organisation_key","toTable":"dim_organisation","toColumn":"organisation_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"expenditure_location","fromTable":"fact_expenditure","fromColumn":"location_key","toTable":"dim_location","toColumn":"location_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"expenditure_date","fromTable":"fact_expenditure","fromColumn":"date_key","toTable":"dim_date","toColumn":"date_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"assessment_beneficiary","fromTable":"fact_assessments","fromColumn":"beneficiary_key","toTable":"dim_beneficiary","toColumn":"beneficiary_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"assessment_programme","fromTable":"fact_assessments","fromColumn":"programme_key","toTable":"dim_programme","toColumn":"programme_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"assessment_indicator","fromTable":"fact_assessments","fromColumn":"indicator_key","toTable":"dim_indicator","toColumn":"indicator_key","crossFilteringBehavior":"oneDirection"},
+      {"name":"assessment_date","fromTable":"fact_assessments","fromColumn":"date_key","toTable":"dim_date","toColumn":"date_key","crossFilteringBehavior":"oneDirection"}
+    ]
+  }
+}

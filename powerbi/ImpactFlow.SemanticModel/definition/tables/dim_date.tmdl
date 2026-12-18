@@ -1,0 +1,105 @@
+table dim_date
+
+	measure 'Monthly Participation' =
+			CALCULATE(
+			    [Total Participation],
+			    DATESMTD(dim_date[full_date])
+			)
+		formatString: 0
+		displayFolder: Time Intelligence
+
+	measure 'Quarterly Performance' =
+			DIVIDE(
+			    CALCULATE([Total Actual], DATESQTD(dim_date[full_date])),
+			    CALCULATE([Total Target], DATESQTD(dim_date[full_date])),
+			    0
+			) * 100
+		formatString: 0.0
+		displayFolder: Time Intelligence
+
+	measure 'Year-to-Date Expenditure' =
+			CALCULATE(
+			    [Actual Expenditure],
+			    DATESYTD(dim_date[full_date])
+			)
+		formatString: R #,0.00
+		displayFolder: Time Intelligence
+
+	measure 'Year-over-Year Performance' =
+			DIVIDE(
+			    [Achievement Percentage]
+			        - CALCULATE(
+			            [Achievement Percentage],
+			            SAMEPERIODLASTYEAR(dim_date[full_date])
+			        ),
+			    CALCULATE(
+			        [Achievement Percentage],
+			        SAMEPERIODLASTYEAR(dim_date[full_date])
+			    ),
+			    0
+			) * 100
+		formatString: 0.0
+		displayFolder: Time Intelligence
+
+	measure 'Monthly Programme Outcomes' =
+			CALCULATE(
+			    [Total Actual],
+			    DATESMTD(dim_date[full_date])
+			)
+		formatString: 0
+		displayFolder: Time Intelligence
+
+	column date_key
+		dataType: int64
+		isHidden
+		sourceColumn: date_key
+
+	column full_date
+		dataType: dateTime
+		dataCategory: Time
+		sourceColumn: full_date
+
+	column day
+		dataType: int64
+		sourceColumn: day
+
+	column month
+		dataType: int64
+		sourceColumn: month
+
+	column month_name
+		dataType: string
+		sourceColumn: month_name
+
+	column quarter
+		dataType: int64
+		sourceColumn: quarter
+
+	column year
+		dataType: int64
+		sourceColumn: year
+
+	hierarchy 'Date Hierarchy'
+
+		level Year
+			column: year
+
+		level Quarter
+			column: quarter
+
+		level Month
+			column: month_name
+
+		level Date
+			column: full_date
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database)
+				    SelectedSchema = Source{[Name=Schema,Kind="Schema"]}[Data]
+				    SelectedTable = SelectedSchema{[Name="dim_date",Kind="Table"]}[Data]
+				in
+				    SelectedTable
+

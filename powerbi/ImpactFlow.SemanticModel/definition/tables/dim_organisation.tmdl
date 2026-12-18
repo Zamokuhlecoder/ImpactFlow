@@ -1,0 +1,29 @@
+table dim_organisation
+
+	column organisation_key
+		dataType: int64
+		isHidden
+		sourceColumn: organisation_key
+
+	column organisation_id
+		dataType: string
+		sourceColumn: organisation_id
+
+	column organisation_name
+		dataType: string
+		sourceColumn: organisation_name
+
+	column organisation_type
+		dataType: string
+		sourceColumn: organisation_type
+
+	partition dim_organisation = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database)
+				    SelectedSchema = Source{[Name=Schema,Kind="Schema"]}[Data]
+				    SelectedTable = SelectedSchema{[Name="dim_organisation",Kind="Table"]}[Data]
+				in
+				    SelectedTable
+

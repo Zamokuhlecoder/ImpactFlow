@@ -1,0 +1,80 @@
+table bi_v_quality_summary
+
+	measure 'Overall Data Quality Score' =
+			DIVIDE(
+			    SUM(bi_v_quality_summary[records_evaluated])
+			        - SUM(bi_v_quality_summary[records_failed]),
+			    SUM(bi_v_quality_summary[records_evaluated]),
+			    BLANK()
+			) * 100
+		formatString: 0.0
+		displayFolder: Data Quality
+
+	measure 'Total Datasets' = DISTINCTCOUNT(bi_v_quality_summary[dataset_key])
+		formatString: 0
+		displayFolder: Data Quality
+
+	measure 'Failed Validation Checks' = SUM(bi_v_quality_summary[failed_checks])
+		formatString: 0
+		displayFolder: Data Quality
+
+	measure 'Open Quality Issues' =
+			CALCULATE(
+			    COUNTROWS(bi_v_quality_issues),
+			    bi_v_quality_issues[status] IN {"Open", "Investigating", "In Progress"}
+			)
+		formatString: 0
+		displayFolder: Data Quality
+
+	measure 'Rejected Records' = SUM(bi_v_quality_summary[records_failed])
+		formatString: 0
+		displayFolder: Data Quality
+
+	measure 'Data Quality Pass Rate' =
+			DIVIDE(
+			    SUM(bi_v_quality_summary[validation_checks])
+			        - [Failed Validation Checks],
+			    SUM(bi_v_quality_summary[validation_checks]),
+			    BLANK()
+			) * 100
+		formatString: 0.0
+		displayFolder: Data Quality
+
+	column dataset_key
+		dataType: string
+		sourceColumn: dataset_key
+
+	column dimension
+		dataType: string
+		sourceColumn: dimension
+
+	column records_evaluated
+		dataType: int64
+		sourceColumn: records_evaluated
+
+	column records_failed
+		dataType: int64
+		sourceColumn: records_failed
+
+	column quality_score
+		dataType: double
+		sourceColumn: quality_score
+
+	column validation_checks
+		dataType: int64
+		sourceColumn: validation_checks
+
+	column failed_checks
+		dataType: int64
+		sourceColumn: failed_checks
+
+	partition bi_v_quality_summary = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database)
+				    SelectedSchema = Source{[Name=Schema,Kind="Schema"]}[Data]
+				    SelectedTable = SelectedSchema{[Name="bi_v_quality_summary",Kind="View"]}[Data]
+				in
+				    SelectedTable
+

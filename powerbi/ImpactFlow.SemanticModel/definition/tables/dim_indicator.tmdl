@@ -1,0 +1,37 @@
+table dim_indicator
+
+	column indicator_key
+		dataType: int64
+		isHidden
+		sourceColumn: indicator_key
+
+	column indicator_id
+		dataType: string
+		sourceColumn: indicator_id
+
+	column indicator_name
+		dataType: string
+		sourceColumn: indicator_name
+
+	column indicator_category
+		dataType: string
+		sourceColumn: indicator_category
+
+	column measurement_unit
+		dataType: string
+		sourceColumn: measurement_unit
+
+	column description
+		dataType: string
+		sourceColumn: description
+
+	partition dim_indicator = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database)
+				    SelectedSchema = Source{[Name=Schema,Kind="Schema"]}[Data]
+				    SelectedTable = SelectedSchema{[Name="dim_indicator",Kind="Table"]}[Data]
+				in
+				    SelectedTable
+

@@ -4,10 +4,11 @@
 
 Use a star schema. Dimensions filter facts in one direction; facts do not filter dimensions.
 
-`ImpactFlow.SemanticModel/model.bim` is the TMSL source used by the runnable
-`ImpactFlow.pbip` project. `build_model.py` regenerates it from the repository's
-source `model.bim`, adds PostgreSQL partition sources, curated reporting views,
-DAX measures, cardinality metadata and hierarchies.
+`ImpactFlow.SemanticModel/definition/` contains the runnable TMDL source used
+by the `ImpactFlow.pbip` project. `build_model.py` regenerates the repository's
+source `model.bim`, which can be converted to TMDL with pbi-tools. The generated
+model adds PostgreSQL partition sources, curated reporting views, DAX measures,
+cardinality metadata and hierarchies.
 
 ### Dimensions
 

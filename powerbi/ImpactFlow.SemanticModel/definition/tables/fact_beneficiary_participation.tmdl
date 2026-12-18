@@ -1,0 +1,46 @@
+table fact_beneficiary_participation
+	isHidden
+
+	column participation_key
+		dataType: int64
+		isHidden
+		sourceColumn: participation_key
+
+	column beneficiary_key
+		dataType: int64
+		isHidden
+		sourceColumn: beneficiary_key
+
+	column programme_key
+		dataType: int64
+		isHidden
+		sourceColumn: programme_key
+
+	column location_key
+		dataType: int64
+		isHidden
+		sourceColumn: location_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		sourceColumn: date_key
+
+	column participation_count
+		dataType: int64
+		sourceColumn: participation_count
+
+	column attendance_status
+		dataType: string
+		sourceColumn: attendance_status
+
+	partition fact_beneficiary_participation = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database)
+				    SelectedSchema = Source{[Name=Schema,Kind="Schema"]}[Data]
+				    SelectedTable = SelectedSchema{[Name="fact_beneficiary_participation",Kind="Table"]}[Data]
+				in
+				    SelectedTable
+

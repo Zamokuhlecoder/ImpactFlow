@@ -1,0 +1,81 @@
+table bi_v_financial_performance
+
+	column expenditure_key
+		dataType: int64
+		isHidden
+		sourceColumn: expenditure_key
+
+	column programme_id
+		dataType: string
+		sourceColumn: programme_id
+
+	column programme_name
+		dataType: string
+		sourceColumn: programme_name
+
+	column programme_category
+		dataType: string
+		sourceColumn: programme_category
+
+	column programme_status
+		dataType: string
+		sourceColumn: programme_status
+
+	column organisation_id
+		dataType: string
+		sourceColumn: organisation_id
+
+	column organisation_name
+		dataType: string
+		sourceColumn: organisation_name
+
+	column organisation_type
+		dataType: string
+		sourceColumn: organisation_type
+
+	column province
+		dataType: string
+		sourceColumn: province
+
+	column expenditure_date
+		dataType: dateTime
+		sourceColumn: expenditure_date
+
+	column year
+		dataType: int64
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		sourceColumn: quarter
+
+	column month
+		dataType: int64
+		sourceColumn: month
+
+	column month_name
+		dataType: string
+		sourceColumn: month_name
+
+	column budget_amount
+		dataType: double
+		sourceColumn: budget_amount
+
+	column actual_expenditure
+		dataType: double
+		sourceColumn: actual_expenditure
+
+	column remaining_budget
+		dataType: double
+		sourceColumn: remaining_budget
+
+	partition bi_v_financial_performance = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database)
+				    SelectedSchema = Source{[Name=Schema,Kind="Schema"]}[Data]
+				    SelectedTable = SelectedSchema{[Name="bi_v_financial_performance",Kind="View"]}[Data]
+				in
+				    SelectedTable
+

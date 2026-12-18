@@ -1,0 +1,47 @@
+table dim_location
+
+	column location_key
+		dataType: int64
+		isHidden
+		sourceColumn: location_key
+
+	column province
+		dataType: string
+		sourceColumn: province
+
+	column district
+		dataType: string
+		sourceColumn: district
+
+	column municipality
+		dataType: string
+		sourceColumn: municipality
+
+	column location_name
+		dataType: string
+		sourceColumn: location_name
+
+	hierarchy Geography
+
+		level Province
+			column: province
+
+		level District
+			column: district
+
+		level Municipality
+			column: municipality
+
+		level Location
+			column: location_name
+
+	partition dim_location = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database)
+				    SelectedSchema = Source{[Name=Schema,Kind="Schema"]}[Data]
+				    SelectedTable = SelectedSchema{[Name="dim_location",Kind="Table"]}[Data]
+				in
+				    SelectedTable
+

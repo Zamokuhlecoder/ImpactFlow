@@ -1,0 +1,60 @@
+table bi_v_beneficiary_participation
+
+	column programme_id
+		dataType: string
+		sourceColumn: programme_id
+
+	column programme_name
+		dataType: string
+		sourceColumn: programme_name
+
+	column programme_category
+		dataType: string
+		sourceColumn: programme_category
+
+	column programme_status
+		dataType: string
+		sourceColumn: programme_status
+
+	column province
+		dataType: string
+		sourceColumn: province
+
+	column participation_date
+		dataType: dateTime
+		sourceColumn: participation_date
+
+	column year
+		dataType: int64
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		sourceColumn: quarter
+
+	column month
+		dataType: int64
+		sourceColumn: month
+
+	column month_name
+		dataType: string
+		sourceColumn: month_name
+
+	column participation_count
+		dataType: int64
+		sourceColumn: participation_count
+
+	column active_beneficiaries
+		dataType: int64
+		sourceColumn: active_beneficiaries
+
+	partition bi_v_beneficiary_participation = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database)
+				    SelectedSchema = Source{[Name=Schema,Kind="Schema"]}[Data]
+				    SelectedTable = SelectedSchema{[Name="bi_v_beneficiary_participation",Kind="View"]}[Data]
+				in
+				    SelectedTable
+

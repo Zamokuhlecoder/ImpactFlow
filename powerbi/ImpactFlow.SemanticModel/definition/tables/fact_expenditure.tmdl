@@ -1,0 +1,69 @@
+table fact_expenditure
+	isHidden
+
+	measure 'Total Budget' = SUM(fact_expenditure[budget_amount])
+		formatString: R #,0.00
+		displayFolder: Financial
+
+	measure 'Actual Expenditure' = SUM(fact_expenditure[actual_expenditure])
+		formatString: R #,0.00
+		displayFolder: Financial
+
+	measure 'Remaining Budget' = [Total Budget] - [Actual Expenditure]
+		formatString: R #,0.00
+		displayFolder: Financial
+
+	measure 'Budget Utilisation Percentage' = DIVIDE([Actual Expenditure], [Total Budget], 0) * 100
+		formatString: 0.0
+		displayFolder: Financial
+
+	column expenditure_key
+		dataType: int64
+		isHidden
+		sourceColumn: expenditure_key
+
+	column programme_key
+		dataType: int64
+		isHidden
+		sourceColumn: programme_key
+
+	column organisation_key
+		dataType: int64
+		isHidden
+		sourceColumn: organisation_key
+
+	column location_key
+		dataType: int64
+		isHidden
+		sourceColumn: location_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		sourceColumn: date_key
+
+	column budget_amount
+		dataType: double
+		formatString: R #,0.00
+		sourceColumn: budget_amount
+
+	column actual_expenditure
+		dataType: double
+		formatString: R #,0.00
+		sourceColumn: actual_expenditure
+
+	column remaining_budget
+		dataType: double
+		formatString: R #,0.00
+		sourceColumn: remaining_budget
+
+	partition fact_expenditure = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database)
+				    SelectedSchema = Source{[Name=Schema,Kind="Schema"]}[Data]
+				    SelectedTable = SelectedSchema{[Name="fact_expenditure",Kind="Table"]}[Data]
+				in
+				    SelectedTable
+

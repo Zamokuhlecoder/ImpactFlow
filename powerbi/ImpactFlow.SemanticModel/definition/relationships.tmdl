@@ -1,0 +1,80 @@
+relationship participation_beneficiary
+	securityFilteringBehavior: none
+	fromColumn: fact_beneficiary_participation.beneficiary_key
+	toColumn: dim_beneficiary.beneficiary_key
+
+relationship participation_programme
+	securityFilteringBehavior: none
+	fromColumn: fact_beneficiary_participation.programme_key
+	toColumn: dim_programme.programme_key
+
+relationship participation_location
+	securityFilteringBehavior: none
+	fromColumn: fact_beneficiary_participation.location_key
+	toColumn: dim_location.location_key
+
+relationship participation_date
+	securityFilteringBehavior: none
+	fromColumn: fact_beneficiary_participation.date_key
+	toColumn: dim_date.date_key
+
+relationship outcome_programme
+	securityFilteringBehavior: none
+	fromColumn: fact_programme_outcomes.programme_key
+	toColumn: dim_programme.programme_key
+
+relationship outcome_location
+	securityFilteringBehavior: none
+	fromColumn: fact_programme_outcomes.location_key
+	toColumn: dim_location.location_key
+
+relationship outcome_indicator
+	securityFilteringBehavior: none
+	fromColumn: fact_programme_outcomes.indicator_key
+	toColumn: dim_indicator.indicator_key
+
+relationship outcome_date
+	securityFilteringBehavior: none
+	fromColumn: fact_programme_outcomes.date_key
+	toColumn: dim_date.date_key
+
+relationship expenditure_programme
+	securityFilteringBehavior: none
+	fromColumn: fact_expenditure.programme_key
+	toColumn: dim_programme.programme_key
+
+relationship expenditure_organisation
+	securityFilteringBehavior: none
+	fromColumn: fact_expenditure.organisation_key
+	toColumn: dim_organisation.organisation_key
+
+relationship expenditure_location
+	securityFilteringBehavior: none
+	fromColumn: fact_expenditure.location_key
+	toColumn: dim_location.location_key
+
+relationship expenditure_date
+	securityFilteringBehavior: none
+	fromColumn: fact_expenditure.date_key
+	toColumn: dim_date.date_key
+
+relationship assessment_beneficiary
+	securityFilteringBehavior: none
+	fromColumn: fact_assessments.beneficiary_key
+	toColumn: dim_beneficiary.beneficiary_key
+
+relationship assessment_programme
+	securityFilteringBehavior: none
+	fromColumn: fact_assessments.programme_key
+	toColumn: dim_programme.programme_key
+
+relationship assessment_indicator
+	securityFilteringBehavior: none
+	fromColumn: fact_assessments.indicator_key
+	toColumn: dim_indicator.indicator_key
+
+relationship assessment_date
+	securityFilteringBehavior: none
+	fromColumn: fact_assessments.date_key
+	toColumn: dim_date.date_key
+

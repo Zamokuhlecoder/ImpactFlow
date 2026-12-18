@@ -1,0 +1,46 @@
+table fact_assessments
+	isHidden
+
+	column assessment_key
+		dataType: int64
+		isHidden
+		sourceColumn: assessment_key
+
+	column beneficiary_key
+		dataType: int64
+		isHidden
+		sourceColumn: beneficiary_key
+
+	column programme_key
+		dataType: int64
+		isHidden
+		sourceColumn: programme_key
+
+	column indicator_key
+		dataType: int64
+		isHidden
+		sourceColumn: indicator_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		sourceColumn: date_key
+
+	column assessment_score
+		dataType: double
+		sourceColumn: assessment_score
+
+	column assessment_type
+		dataType: string
+		sourceColumn: assessment_type
+
+	partition fact_assessments = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database)
+				    SelectedSchema = Source{[Name=Schema,Kind="Schema"]}[Data]
+				    SelectedTable = SelectedSchema{[Name="fact_assessments",Kind="Table"]}[Data]
+				in
+				    SelectedTable
+

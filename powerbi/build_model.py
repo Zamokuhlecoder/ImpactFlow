@@ -7,7 +7,6 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 SOURCE_MODEL = ROOT / "model.bim"
-PROJECT_MODEL = ROOT / "ImpactFlow.SemanticModel" / "model.bim"
 
 
 def _m_expression(table_name: str) -> list[str]:
@@ -479,7 +478,6 @@ def write_model(path: Path, model: dict[str, Any]) -> None:
 def main() -> None:
     model = build_model()
     write_model(SOURCE_MODEL, model)
-    write_model(PROJECT_MODEL, model)
 
 
 if __name__ == "__main__":

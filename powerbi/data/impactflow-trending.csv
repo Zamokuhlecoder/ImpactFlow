@@ -1,0 +1,16 @@
+year,country,country_iso3,indicator_code,indicator_name,value,unit,source,source_url,retrieved_at
+2021,South Africa,ZAF,SP.POP.TOTL,"Population, total",61502603,people,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/SP.POP.TOTL?format=json&per_page=100,2026-12-17
+2022,South Africa,ZAF,SP.POP.TOTL,"Population, total",62378410,people,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/SP.POP.TOTL?format=json&per_page=100,2026-12-17
+2023,South Africa,ZAF,SP.POP.TOTL,"Population, total",63212384,people,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/SP.POP.TOTL?format=json&per_page=100,2026-12-17
+2024,South Africa,ZAF,SP.POP.TOTL,"Population, total",64007187,people,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/SP.POP.TOTL?format=json&per_page=100,2026-12-17
+2025,South Africa,ZAF,SP.POP.TOTL,"Population, total",64747319,people,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/SP.POP.TOTL?format=json&per_page=100,2026-12-17
+2021,South Africa,ZAF,SL.UEM.TOTL.ZS,"Unemployment, total (% of total labor force)",34.007,percent,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/SL.UEM.TOTL.ZS?format=json&per_page=100,2026-12-17
+2022,South Africa,ZAF,SL.UEM.TOTL.ZS,"Unemployment, total (% of total labor force)",33.268,percent,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/SL.UEM.TOTL.ZS?format=json&per_page=100,2026-12-17
+2023,South Africa,ZAF,SL.UEM.TOTL.ZS,"Unemployment, total (% of total labor force)",32.098,percent,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/SL.UEM.TOTL.ZS?format=json&per_page=100,2026-12-17
+2024,South Africa,ZAF,SL.UEM.TOTL.ZS,"Unemployment, total (% of total labor force)",32.279,percent,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/SL.UEM.TOTL.ZS?format=json&per_page=100,2026-12-17
+2025,South Africa,ZAF,SL.UEM.TOTL.ZS,"Unemployment, total (% of total labor force)",32.391,percent,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/SL.UEM.TOTL.ZS?format=json&per_page=100,2026-12-17
+2021,South Africa,ZAF,NY.GDP.PCAP.CD,"GDP per capita (current US$)",7122.90055617129,current_USD,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/NY.GDP.PCAP.CD?format=json&per_page=100,2026-12-17
+2022,South Africa,ZAF,NY.GDP.PCAP.CD,"GDP per capita (current US$)",6851.67522909944,current_USD,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/NY.GDP.PCAP.CD?format=json&per_page=100,2026-12-17
+2023,South Africa,ZAF,NY.GDP.PCAP.CD,"GDP per capita (current US$)",6311.75308643289,current_USD,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/NY.GDP.PCAP.CD?format=json&per_page=100,2026-12-17
+2024,South Africa,ZAF,NY.GDP.PCAP.CD,"GDP per capita (current US$)",6567.04822105359,current_USD,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/NY.GDP.PCAP.CD?format=json&per_page=100,2026-12-17
+2025,South Africa,ZAF,NY.GDP.PCAP.CD,"GDP per capita (current US$)",6944.81717032243,current_USD,World Bank,https://api.worldbank.org/v2/country/ZAF/indicator/NY.GDP.PCAP.CD?format=json&per_page=100,2026-12-17

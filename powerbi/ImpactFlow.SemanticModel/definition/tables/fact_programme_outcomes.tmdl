@@ -1,0 +1,54 @@
+table fact_programme_outcomes
+	isHidden
+
+	column outcome_key
+		dataType: int64
+		isHidden
+		sourceColumn: outcome_key
+
+	column programme_key
+		dataType: int64
+		isHidden
+		sourceColumn: programme_key
+
+	column location_key
+		dataType: int64
+		isHidden
+		sourceColumn: location_key
+
+	column indicator_key
+		dataType: int64
+		isHidden
+		sourceColumn: indicator_key
+
+	column date_key
+		dataType: int64
+		isHidden
+		sourceColumn: date_key
+
+	column baseline_value
+		dataType: double
+		sourceColumn: baseline_value
+
+	column target_value
+		dataType: double
+		sourceColumn: target_value
+
+	column actual_value
+		dataType: double
+		sourceColumn: actual_value
+
+	column achievement_percentage
+		dataType: double
+		sourceColumn: achievement_percentage
+
+	partition fact_programme_outcomes = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database)
+				    SelectedSchema = Source{[Name=Schema,Kind="Schema"]}[Data]
+				    SelectedTable = SelectedSchema{[Name="fact_programme_outcomes",Kind="Table"]}[Data]
+				in
+				    SelectedTable
+

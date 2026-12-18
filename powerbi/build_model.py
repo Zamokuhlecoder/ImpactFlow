@@ -24,53 +24,204 @@ def _measure(
     name: str,
     expression: list[str],
     format_string: str,
+    display_folder: str = "ImpactFlow",
 ) -> dict[str, Any]:
     return {
         "name": name,
         "expression": expression,
         "formatString": format_string,
-        "displayFolder": "National context",
+        "displayFolder": display_folder,
     }
 
 
 def _table() -> dict[str, Any]:
     columns = [
+        _column("date", "dateTime"),
         _column("year", "int64"),
-        _column("country", "string"),
-        _column("country_iso3", "string"),
+        _column("quarter", "string"),
+        _column("programme_name", "string"),
+        _column("programme_status", "string"),
+        _column("organisation", "string"),
+        _column("province", "string"),
+        _column("municipality", "string"),
         _column("indicator_code", "string"),
         _column("indicator_name", "string"),
-        _column("value", "double"),
-        _column("unit", "string"),
+        _column("indicator_unit", "string"),
+        _column("target_outcome", "double"),
+        _column("actual_outcome", "double"),
+        _column("beneficiaries", "int64"),
+        _column("target_beneficiaries", "int64"),
+        _column("programme_budget_zar", "double"),
+        _column("programme_expenditure_zar", "double"),
+        _column("remaining_budget_zar", "double"),
+        _column("budget_utilisation", "double"),
+        _column("age_group", "string"),
+        _column("gender", "string"),
+        _column("beneficiary_type", "string"),
+        _column("data_quality_score", "double"),
+        _column("quality_dimension", "string"),
+        _column("quality_dimension_score", "double"),
+        _column("records_processed", "int64"),
+        _column("valid_records", "int64"),
+        _column("rejected_records", "int64"),
+        _column("duplicate_records", "int64"),
+        _column("quality_issue_count", "int64"),
+        _column("issue_severity", "string"),
+        _column("issue_reason", "string"),
+        _column("pipeline_status", "string"),
         _column("source", "string"),
-        _column("source_url", "string", hidden=True),
+        _column("data_source_type", "string"),
         _column("retrieved_at", "dateTime"),
-        _column("year_date", "dateTime"),
     ]
     measures = [
         _measure(
-            "Population",
+            "Total Beneficiaries",
+            ["SUM(impactflow_dashboard[beneficiaries])"],
+            "#,0",
+            "Beneficiaries",
+        ),
+        _measure(
+            "Active Programmes",
             [
-                'CALCULATE(MAX(impactflow_trending[value]), '
-                'impactflow_trending[indicator_code] = "SP.POP.TOTL")',
+                'CALCULATE(DISTINCTCOUNT(impactflow_dashboard[programme_name]), '
+                'impactflow_dashboard[programme_status] = "Active")'
             ],
             "#,0",
+            "Programme",
         ),
         _measure(
-            "Unemployment",
-            [
-                'CALCULATE(MAX(impactflow_trending[value]), '
-                'impactflow_trending[indicator_code] = "SL.UEM.TOTL.ZS")',
-            ],
-            "0.000",
+            "Programme Count",
+            ["DISTINCTCOUNT(impactflow_dashboard[programme_name])"],
+            "#,0",
+            "Programme",
         ),
         _measure(
-            "GDP per capita",
+            "Total Budget",
             [
-                'CALCULATE(MAX(impactflow_trending[value]), '
-                'impactflow_trending[indicator_code] = "NY.GDP.PCAP.CD")',
+                "SUMX(VALUES(impactflow_dashboard[date]), "
+                "SUMX(VALUES(impactflow_dashboard[programme_name]), "
+                "CALCULATE(MAX(impactflow_dashboard[programme_budget_zar]))))"
             ],
-            'US$ #,0.00',
+            '"R" #,0',
+            "Financial",
+        ),
+        _measure(
+            "Total Expenditure",
+            [
+                "SUMX(VALUES(impactflow_dashboard[date]), "
+                "SUMX(VALUES(impactflow_dashboard[programme_name]), "
+                "CALCULATE(MAX(impactflow_dashboard[programme_expenditure_zar]))))"
+            ],
+            '"R" #,0',
+            "Financial",
+        ),
+        _measure(
+            "Remaining Budget",
+            ["[Total Budget] - [Total Expenditure]"],
+            '"R" #,0',
+            "Financial",
+        ),
+        _measure(
+            "Budget Utilisation",
+            ["DIVIDE([Total Expenditure], [Total Budget])"],
+            "0.0%",
+            "Financial",
+        ),
+        _measure(
+            "Target Achievement",
+            [
+                "AVERAGEX(VALUES(impactflow_dashboard[indicator_code]), "
+                "DIVIDE(MAX(impactflow_dashboard[actual_outcome]), "
+                "MAX(impactflow_dashboard[target_outcome])))"
+            ],
+            "0.0%",
+            "Monitoring",
+        ),
+        _measure(
+            "Performance Gap",
+            ["[Target Achievement] - 1"],
+            "0.0%",
+            "Monitoring",
+        ),
+        _measure(
+            "Total Indicators",
+            ["DISTINCTCOUNT(impactflow_dashboard[indicator_code])"],
+            "#,0",
+            "Monitoring",
+        ),
+        _measure(
+            "New Beneficiaries",
+            [
+                'CALCULATE(SUM(impactflow_dashboard[beneficiaries]), '
+                'impactflow_dashboard[beneficiary_type] = "New")'
+            ],
+            "#,0",
+            "Beneficiaries",
+        ),
+        _measure(
+            "Returning Beneficiaries",
+            [
+                'CALCULATE(SUM(impactflow_dashboard[beneficiaries]), '
+                'impactflow_dashboard[beneficiary_type] = "Returning")'
+            ],
+            "#,0",
+            "Beneficiaries",
+        ),
+        _measure(
+            "Records Processed",
+            [
+                "SUMX(VALUES(impactflow_dashboard[date]), "
+                "SUMX(VALUES(impactflow_dashboard[programme_name]), "
+                "CALCULATE(MAX(impactflow_dashboard[records_processed]))))"
+            ],
+            "#,0",
+            "Data Quality",
+        ),
+        _measure(
+            "Valid Records",
+            [
+                "SUMX(VALUES(impactflow_dashboard[date]), "
+                "SUMX(VALUES(impactflow_dashboard[programme_name]), "
+                "CALCULATE(MAX(impactflow_dashboard[valid_records]))))"
+            ],
+            "#,0",
+            "Data Quality",
+        ),
+        _measure(
+            "Rejected Records",
+            [
+                "SUMX(VALUES(impactflow_dashboard[date]), "
+                "SUMX(VALUES(impactflow_dashboard[programme_name]), "
+                "CALCULATE(MAX(impactflow_dashboard[rejected_records]))))"
+            ],
+            "#,0",
+            "Data Quality",
+        ),
+        _measure(
+            "Duplicate Records",
+            [
+                "SUMX(VALUES(impactflow_dashboard[date]), "
+                "SUMX(VALUES(impactflow_dashboard[programme_name]), "
+                "CALCULATE(MAX(impactflow_dashboard[duplicate_records]))))"
+            ],
+            "#,0",
+            "Data Quality",
+        ),
+        _measure(
+            "Data Quality Score",
+            ["AVERAGE(impactflow_dashboard[data_quality_score])"],
+            "0.0",
+            "Data Quality",
+        ),
+        _measure(
+            "Data Quality Issues",
+            [
+                "SUMX(VALUES(impactflow_dashboard[date]), "
+                "SUMX(VALUES(impactflow_dashboard[programme_name]), "
+                "CALCULATE(MAX(impactflow_dashboard[quality_issue_count]))))"
+            ],
+            "#,0",
+            "Data Quality",
         ),
     ]
     partition_expression = [
@@ -81,26 +232,48 @@ def _table() -> dict[str, Any]:
         "[PromoteAllScalars=true]),",
         '    #"Changed Type" = Table.TransformColumnTypes('
         '#"Promoted Headers",',
-        '        {{"year", Int64.Type}, {"country", type text}, '
-        '{"country_iso3", type text},',
+        '        {{"date", type datetime}, {"year", Int64.Type}, '
+        '{"quarter", type text},',
+        '         {"programme_name", type text}, '
+        '{"programme_status", type text},',
+        '         {"organisation", type text}, {"province", type text}, '
+        '{"municipality", type text},',
         '         {"indicator_code", type text}, '
         '{"indicator_name", type text},',
-        '         {"value", type number}, {"unit", type text}, '
-        '{"source", type text},',
-        '         {"source_url", type text}, '
-        '{"retrieved_at", type datetime}}),',
-        '    #"Added Year Date" = Table.AddColumn('
-        '#"Changed Type", "year_date",',
-        '        each #date([year], 12, 31), type date)',
+        '         {"indicator_unit", type text}, '
+        '{"target_outcome", type number},',
+        '         {"actual_outcome", type number}, '
+        '{"beneficiaries", Int64.Type},',
+        '         {"target_beneficiaries", Int64.Type}, '
+        '{"programme_budget_zar", type number},',
+        '         {"programme_expenditure_zar", type number}, '
+        '{"remaining_budget_zar", type number},',
+        '         {"budget_utilisation", type number}, '
+        '{"age_group", type text},',
+        '         {"gender", type text}, '
+        '{"beneficiary_type", type text},',
+        '         {"data_quality_score", type number}, '
+        '{"quality_dimension", type text},',
+        '         {"quality_dimension_score", type number}, '
+        '{"records_processed", Int64.Type},',
+        '         {"valid_records", Int64.Type}, '
+        '{"rejected_records", Int64.Type},',
+        '         {"duplicate_records", Int64.Type}, '
+        '{"quality_issue_count", Int64.Type},',
+        '         {"issue_severity", type text}, '
+        '{"issue_reason", type text},',
+        '         {"pipeline_status", type text}, {"source", type text}, '
+        '{"data_source_type", type text},',
+        '         {"retrieved_at", type datetime}})',
         "in",
-        '    #"Added Year Date"',
+        '    #"Changed Type"',
     ]
     return {
-        "name": "impactflow_trending",
+        "name": "impactflow_dashboard",
         "columns": columns,
         "partitions": [
             {
-                "name": "impactflow_trending",
+                "name": "impactflow_dashboard",
                 "mode": "import",
                 "source": {
                     "type": "m",
@@ -127,7 +300,7 @@ def _model() -> dict[str, Any]:
                 {
                     "name": "CsvPath",
                     "kind": "m",
-                    "expression": '"data/impactflow-trending.csv"',
+                    "expression": '"data/impactflow-dashboard.csv"',
                 }
             ],
         },

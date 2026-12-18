@@ -4,5 +4,5 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-ref table impactflow_trending
+ref table impactflow_dashboard
 

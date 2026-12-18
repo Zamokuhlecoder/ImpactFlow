@@ -1,0 +1,85 @@
+{
+  "config": "{\"version\": \"5.59\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU06\", \"reportVersionAtImport\": \"5.59\", \"type\": \"SharedResources\"}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"linguisticSchemaSyncVersion\": 2, \"settings\": {\"useStylableVisualContainerHeader\": true, \"exportDataMode\": 1, \"useEnhancedTooltips\": true}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY24SU06",
+            "path": "BaseThemes/CY24SU06.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": 0,
+      "name": "ExecutiveOverview",
+      "displayName": "Executive Overview",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [],
+      "config": "{\"name\": \"ExecutiveOverview\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 0, \"z\": 0, \"width\": 1280, \"height\": 720, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Executive Overview\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"26pt\", \"color\": \"#F5F3FF\"}}]}, {\"textRuns\": [{\"value\": \"Portfolio performance, beneficiaries, budget and management attention.\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#A5A0B8\"}}]}]}}]}}}"
+    },
+    {
+      "id": 0,
+      "name": "ProgrammePerformance",
+      "displayName": "Programme Performance",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [],
+      "config": "{\"name\": \"ProgrammePerformance\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 0, \"z\": 0, \"width\": 1280, \"height\": 720, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Programme Performance\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"26pt\", \"color\": \"#F5F3FF\"}}]}, {\"textRuns\": [{\"value\": \"Programme-level delivery, ranking and performance gaps.\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#A5A0B8\"}}]}]}}]}}}"
+    },
+    {
+      "id": 0,
+      "name": "MonitoringEvaluation",
+      "displayName": "Monitoring & Evaluation",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [],
+      "config": "{\"name\": \"MonitoringEvaluation\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 0, \"z\": 0, \"width\": 1280, \"height\": 720, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Monitoring & Evaluation\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"26pt\", \"color\": \"#F5F3FF\"}}]}, {\"textRuns\": [{\"value\": \"Indicator targets, actual results and progress over time.\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#A5A0B8\"}}]}]}}]}}}"
+    },
+    {
+      "id": 0,
+      "name": "BeneficiaryInsights",
+      "displayName": "Beneficiary Insights",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [],
+      "config": "{\"name\": \"BeneficiaryInsights\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 0, \"z\": 0, \"width\": 1280, \"height\": 720, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Beneficiary Insights\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"26pt\", \"color\": \"#F5F3FF\"}}]}, {\"textRuns\": [{\"value\": \"Participation by programme, province, age group and beneficiary type.\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#A5A0B8\"}}]}]}}]}}}"
+    },
+    {
+      "id": 0,
+      "name": "FinancialPerformance",
+      "displayName": "Financial Performance",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [],
+      "config": "{\"name\": \"FinancialPerformance\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 0, \"z\": 0, \"width\": 1280, \"height\": 720, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Financial Performance\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"26pt\", \"color\": \"#F5F3FF\"}}]}, {\"textRuns\": [{\"value\": \"Budget, expenditure, utilisation and programme-level financial comparison.\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#A5A0B8\"}}]}]}}]}}}"
+    },
+    {
+      "id": 0,
+      "name": "DataQualityGovernance",
+      "displayName": "Data Quality & Governance",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [],
+      "config": "{\"name\": \"DataQualityGovernance\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 0, \"z\": 0, \"width\": 1280, \"height\": 720, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Data Quality & Governance\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"26pt\", \"color\": \"#F5F3FF\"}}]}, {\"textRuns\": [{\"value\": \"Quality, validity, duplication, rejection and pipeline health.\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#A5A0B8\"}}]}]}}]}}}"
+    },
+    {
+      "id": 0,
+      "name": "GeographicInsights",
+      "displayName": "Geographic Insights",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [],
+      "config": "{\"name\": \"GeographicInsights\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 0, \"y\": 0, \"z\": 0, \"width\": 1280, \"height\": 720, \"tabOrder\": 0}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Geographic Insights\", \"textStyle\": {\"fontWeight\": \"bold\", \"fontSize\": \"26pt\", \"color\": \"#F5F3FF\"}}]}, {\"textRuns\": [{\"value\": \"Programme reach and performance by province and municipality.\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#A5A0B8\"}}]}]}}]}}}"
+    }
+  ]
+}

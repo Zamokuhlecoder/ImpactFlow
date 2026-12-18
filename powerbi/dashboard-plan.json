@@ -1,0 +1,2712 @@
+{
+  "theme": {
+    "background": "#080611",
+    "fontFamily": "Segoe UI",
+    "fontSize": 10,
+    "dataLabels": true,
+    "dataColors": [
+      "#8B5CF6",
+      "#A78BFA",
+      "#E879F9",
+      "#22C55E",
+      "#FACC15",
+      "#F43F5E"
+    ],
+    "title": {
+      "fontColor": "#F5F3FF",
+      "fontSize": 12
+    },
+    "slicer": {
+      "fill": "#151027",
+      "font": "#F5F3FF"
+    }
+  },
+  "page_background": true,
+  "visuals": [
+    {
+      "page": "Executive Overview",
+      "visualType": "card",
+      "title": "Total Beneficiaries",
+      "position": {
+        "x": 24,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 10,
+        "tabOrder": 0
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Executive Overview",
+      "visualType": "card",
+      "title": "Active Programmes",
+      "position": {
+        "x": 338,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 11,
+        "tabOrder": 1
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Active Programmes",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Executive Overview",
+      "visualType": "card",
+      "title": "Total Budget",
+      "position": {
+        "x": 652,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 12,
+        "tabOrder": 2
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Budget",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Executive Overview",
+      "visualType": "card",
+      "title": "Total Expenditure",
+      "position": {
+        "x": 966,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 13,
+        "tabOrder": 3
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Expenditure",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Executive Overview",
+      "visualType": "slicer",
+      "title": "Date",
+      "position": {
+        "x": 24,
+        "y": 526,
+        "width": 390,
+        "height": 88,
+        "z": 20,
+        "tabOrder": 10
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "date",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Executive Overview",
+      "visualType": "slicer",
+      "title": "Programme",
+      "position": {
+        "x": 446,
+        "y": 526,
+        "width": 390,
+        "height": 88,
+        "z": 21,
+        "tabOrder": 11
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_name",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Executive Overview",
+      "visualType": "slicer",
+      "title": "Province",
+      "position": {
+        "x": 868,
+        "y": 526,
+        "width": 388,
+        "height": 88,
+        "z": 22,
+        "tabOrder": 12
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "province",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Executive Overview",
+      "visualType": "lineChart",
+      "title": "Beneficiaries over time",
+      "position": {
+        "x": 24,
+        "y": 216,
+        "width": 390,
+        "height": 280,
+        "z": 30,
+        "tabOrder": 4
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "date",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Executive Overview",
+      "visualType": "clusteredBarChart",
+      "title": "Beneficiaries by programme",
+      "position": {
+        "x": 446,
+        "y": 216,
+        "width": 390,
+        "height": 280,
+        "z": 31,
+        "tabOrder": 5
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_name",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Executive Overview",
+      "visualType": "donutChart",
+      "title": "Programme status",
+      "position": {
+        "x": 868,
+        "y": 216,
+        "width": 388,
+        "height": 280,
+        "z": 32,
+        "tabOrder": 6
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_status",
+            "kind": "column"
+          }
+        ],
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Programme Count",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Executive Overview",
+      "visualType": "table",
+      "title": "Executive programme summary",
+      "position": {
+        "x": 24,
+        "y": 624,
+        "width": 1232,
+        "height": 74,
+        "z": 40,
+        "tabOrder": 13
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_name",
+            "kind": "column"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Target Achievement",
+            "kind": "measure"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Budget Utilisation",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Programme Performance",
+      "visualType": "card",
+      "title": "Total Beneficiaries",
+      "position": {
+        "x": 24,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 10,
+        "tabOrder": 0
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Programme Performance",
+      "visualType": "card",
+      "title": "Active Programmes",
+      "position": {
+        "x": 338,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 11,
+        "tabOrder": 1
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Active Programmes",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Programme Performance",
+      "visualType": "card",
+      "title": "Total Budget",
+      "position": {
+        "x": 652,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 12,
+        "tabOrder": 2
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Budget",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Programme Performance",
+      "visualType": "card",
+      "title": "Total Expenditure",
+      "position": {
+        "x": 966,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 13,
+        "tabOrder": 3
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Expenditure",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Programme Performance",
+      "visualType": "slicer",
+      "title": "Date",
+      "position": {
+        "x": 24,
+        "y": 526,
+        "width": 390,
+        "height": 88,
+        "z": 20,
+        "tabOrder": 10
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "date",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Programme Performance",
+      "visualType": "slicer",
+      "title": "Programme",
+      "position": {
+        "x": 446,
+        "y": 526,
+        "width": 390,
+        "height": 88,
+        "z": 21,
+        "tabOrder": 11
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_name",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Programme Performance",
+      "visualType": "slicer",
+      "title": "Province",
+      "position": {
+        "x": 868,
+        "y": 526,
+        "width": 388,
+        "height": 88,
+        "z": 22,
+        "tabOrder": 12
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "province",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Programme Performance",
+      "visualType": "clusteredBarChart",
+      "title": "Target achievement ranking",
+      "position": {
+        "x": 24,
+        "y": 216,
+        "width": 390,
+        "height": 280,
+        "z": 30,
+        "tabOrder": 4
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_name",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Target Achievement",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Programme Performance",
+      "visualType": "lineChart",
+      "title": "Beneficiary trend",
+      "position": {
+        "x": 446,
+        "y": 216,
+        "width": 390,
+        "height": 280,
+        "z": 31,
+        "tabOrder": 5
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "date",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Programme Performance",
+      "visualType": "donutChart",
+      "title": "Programme status",
+      "position": {
+        "x": 868,
+        "y": 216,
+        "width": 388,
+        "height": 280,
+        "z": 32,
+        "tabOrder": 6
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_status",
+            "kind": "column"
+          }
+        ],
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Programme Count",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Programme Performance",
+      "visualType": "table",
+      "title": "Programme detail",
+      "position": {
+        "x": 24,
+        "y": 624,
+        "width": 1232,
+        "height": 74,
+        "z": 40,
+        "tabOrder": 13
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_name",
+            "kind": "column"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_status",
+            "kind": "column"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Target Achievement",
+            "kind": "measure"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Budget Utilisation",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Monitoring & Evaluation",
+      "visualType": "card",
+      "title": "Total Beneficiaries",
+      "position": {
+        "x": 24,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 10,
+        "tabOrder": 0
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Monitoring & Evaluation",
+      "visualType": "card",
+      "title": "Active Programmes",
+      "position": {
+        "x": 338,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 11,
+        "tabOrder": 1
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Active Programmes",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Monitoring & Evaluation",
+      "visualType": "card",
+      "title": "Total Budget",
+      "position": {
+        "x": 652,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 12,
+        "tabOrder": 2
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Budget",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Monitoring & Evaluation",
+      "visualType": "card",
+      "title": "Total Expenditure",
+      "position": {
+        "x": 966,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 13,
+        "tabOrder": 3
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Expenditure",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Monitoring & Evaluation",
+      "visualType": "slicer",
+      "title": "Date",
+      "position": {
+        "x": 24,
+        "y": 526,
+        "width": 390,
+        "height": 88,
+        "z": 20,
+        "tabOrder": 10
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "date",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Monitoring & Evaluation",
+      "visualType": "slicer",
+      "title": "Programme",
+      "position": {
+        "x": 446,
+        "y": 526,
+        "width": 390,
+        "height": 88,
+        "z": 21,
+        "tabOrder": 11
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_name",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Monitoring & Evaluation",
+      "visualType": "slicer",
+      "title": "Province",
+      "position": {
+        "x": 868,
+        "y": 526,
+        "width": 388,
+        "height": 88,
+        "z": 22,
+        "tabOrder": 12
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "province",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Monitoring & Evaluation",
+      "visualType": "clusteredBarChart",
+      "title": "Target vs actual achievement",
+      "position": {
+        "x": 24,
+        "y": 216,
+        "width": 390,
+        "height": 280,
+        "z": 30,
+        "tabOrder": 4
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "indicator_name",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Target Achievement",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Monitoring & Evaluation",
+      "visualType": "lineChart",
+      "title": "Progress over time",
+      "position": {
+        "x": 446,
+        "y": 216,
+        "width": 390,
+        "height": 280,
+        "z": 31,
+        "tabOrder": 5
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "date",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Target Achievement",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Monitoring & Evaluation",
+      "visualType": "donutChart",
+      "title": "Programme status",
+      "position": {
+        "x": 868,
+        "y": 216,
+        "width": 388,
+        "height": 280,
+        "z": 32,
+        "tabOrder": 6
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_status",
+            "kind": "column"
+          }
+        ],
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Programme Count",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Monitoring & Evaluation",
+      "visualType": "table",
+      "title": "Indicator performance",
+      "position": {
+        "x": 24,
+        "y": 624,
+        "width": 1232,
+        "height": 74,
+        "z": 40,
+        "tabOrder": 13
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "indicator_name",
+            "kind": "column"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "indicator_unit",
+            "kind": "column"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Target Achievement",
+            "kind": "measure"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Performance Gap",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Beneficiary Insights",
+      "visualType": "card",
+      "title": "Total Beneficiaries",
+      "position": {
+        "x": 24,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 10,
+        "tabOrder": 0
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Beneficiary Insights",
+      "visualType": "card",
+      "title": "Active Programmes",
+      "position": {
+        "x": 338,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 11,
+        "tabOrder": 1
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Active Programmes",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Beneficiary Insights",
+      "visualType": "card",
+      "title": "Total Budget",
+      "position": {
+        "x": 652,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 12,
+        "tabOrder": 2
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Budget",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Beneficiary Insights",
+      "visualType": "card",
+      "title": "Total Expenditure",
+      "position": {
+        "x": 966,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 13,
+        "tabOrder": 3
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Expenditure",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Beneficiary Insights",
+      "visualType": "slicer",
+      "title": "Date",
+      "position": {
+        "x": 24,
+        "y": 526,
+        "width": 390,
+        "height": 88,
+        "z": 20,
+        "tabOrder": 10
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "date",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Beneficiary Insights",
+      "visualType": "slicer",
+      "title": "Programme",
+      "position": {
+        "x": 446,
+        "y": 526,
+        "width": 390,
+        "height": 88,
+        "z": 21,
+        "tabOrder": 11
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_name",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Beneficiary Insights",
+      "visualType": "slicer",
+      "title": "Province",
+      "position": {
+        "x": 868,
+        "y": 526,
+        "width": 388,
+        "height": 88,
+        "z": 22,
+        "tabOrder": 12
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "province",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Beneficiary Insights",
+      "visualType": "lineChart",
+      "title": "Participation trend",
+      "position": {
+        "x": 24,
+        "y": 216,
+        "width": 390,
+        "height": 280,
+        "z": 30,
+        "tabOrder": 4
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "date",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Beneficiary Insights",
+      "visualType": "clusteredBarChart",
+      "title": "Participation by province",
+      "position": {
+        "x": 446,
+        "y": 216,
+        "width": 390,
+        "height": 280,
+        "z": 31,
+        "tabOrder": 5
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "province",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Beneficiary Insights",
+      "visualType": "clusteredBarChart",
+      "title": "Participation by age group",
+      "position": {
+        "x": 868,
+        "y": 216,
+        "width": 388,
+        "height": 280,
+        "z": 32,
+        "tabOrder": 6
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "age_group",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Beneficiary Insights",
+      "visualType": "table",
+      "title": "Beneficiary profile",
+      "position": {
+        "x": 24,
+        "y": 624,
+        "width": 1232,
+        "height": 74,
+        "z": 40,
+        "tabOrder": 13
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "age_group",
+            "kind": "column"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "gender",
+            "kind": "column"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "beneficiary_type",
+            "kind": "column"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Financial Performance",
+      "visualType": "card",
+      "title": "Total Beneficiaries",
+      "position": {
+        "x": 24,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 10,
+        "tabOrder": 0
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Financial Performance",
+      "visualType": "card",
+      "title": "Active Programmes",
+      "position": {
+        "x": 338,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 11,
+        "tabOrder": 1
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Active Programmes",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Financial Performance",
+      "visualType": "card",
+      "title": "Total Budget",
+      "position": {
+        "x": 652,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 12,
+        "tabOrder": 2
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Budget",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Financial Performance",
+      "visualType": "card",
+      "title": "Total Expenditure",
+      "position": {
+        "x": 966,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 13,
+        "tabOrder": 3
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Expenditure",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Financial Performance",
+      "visualType": "slicer",
+      "title": "Date",
+      "position": {
+        "x": 24,
+        "y": 526,
+        "width": 390,
+        "height": 88,
+        "z": 20,
+        "tabOrder": 10
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "date",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Financial Performance",
+      "visualType": "slicer",
+      "title": "Programme",
+      "position": {
+        "x": 446,
+        "y": 526,
+        "width": 390,
+        "height": 88,
+        "z": 21,
+        "tabOrder": 11
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_name",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Financial Performance",
+      "visualType": "slicer",
+      "title": "Province",
+      "position": {
+        "x": 868,
+        "y": 526,
+        "width": 388,
+        "height": 88,
+        "z": 22,
+        "tabOrder": 12
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "province",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Financial Performance",
+      "visualType": "clusteredBarChart",
+      "title": "Budget versus expenditure",
+      "position": {
+        "x": 24,
+        "y": 216,
+        "width": 390,
+        "height": 280,
+        "z": 30,
+        "tabOrder": 4
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_name",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Budget",
+            "kind": "measure"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Expenditure",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Financial Performance",
+      "visualType": "lineChart",
+      "title": "Expenditure trend",
+      "position": {
+        "x": 446,
+        "y": 216,
+        "width": 390,
+        "height": 280,
+        "z": 31,
+        "tabOrder": 5
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "date",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Expenditure",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Financial Performance",
+      "visualType": "clusteredBarChart",
+      "title": "Budget utilisation ranking",
+      "position": {
+        "x": 868,
+        "y": 216,
+        "width": 388,
+        "height": 280,
+        "z": 32,
+        "tabOrder": 6
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_name",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Budget Utilisation",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Financial Performance",
+      "visualType": "table",
+      "title": "Financial programme comparison",
+      "position": {
+        "x": 24,
+        "y": 624,
+        "width": 1232,
+        "height": 74,
+        "z": 40,
+        "tabOrder": 13
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_name",
+            "kind": "column"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Budget",
+            "kind": "measure"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Expenditure",
+            "kind": "measure"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Remaining Budget",
+            "kind": "measure"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Budget Utilisation",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Data Quality & Governance",
+      "visualType": "card",
+      "title": "Total Beneficiaries",
+      "position": {
+        "x": 24,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 10,
+        "tabOrder": 0
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Data Quality & Governance",
+      "visualType": "card",
+      "title": "Active Programmes",
+      "position": {
+        "x": 338,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 11,
+        "tabOrder": 1
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Active Programmes",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Data Quality & Governance",
+      "visualType": "card",
+      "title": "Total Budget",
+      "position": {
+        "x": 652,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 12,
+        "tabOrder": 2
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Budget",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Data Quality & Governance",
+      "visualType": "card",
+      "title": "Total Expenditure",
+      "position": {
+        "x": 966,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 13,
+        "tabOrder": 3
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Expenditure",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Data Quality & Governance",
+      "visualType": "slicer",
+      "title": "Date",
+      "position": {
+        "x": 24,
+        "y": 526,
+        "width": 390,
+        "height": 88,
+        "z": 20,
+        "tabOrder": 10
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "date",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Data Quality & Governance",
+      "visualType": "slicer",
+      "title": "Programme",
+      "position": {
+        "x": 446,
+        "y": 526,
+        "width": 390,
+        "height": 88,
+        "z": 21,
+        "tabOrder": 11
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_name",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Data Quality & Governance",
+      "visualType": "slicer",
+      "title": "Province",
+      "position": {
+        "x": 868,
+        "y": 526,
+        "width": 388,
+        "height": 88,
+        "z": 22,
+        "tabOrder": 12
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "province",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Data Quality & Governance",
+      "visualType": "lineChart",
+      "title": "Data quality trend",
+      "position": {
+        "x": 24,
+        "y": 216,
+        "width": 390,
+        "height": 280,
+        "z": 30,
+        "tabOrder": 4
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "date",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Data Quality Score",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Data Quality & Governance",
+      "visualType": "clusteredBarChart",
+      "title": "Issues by severity",
+      "position": {
+        "x": 446,
+        "y": 216,
+        "width": 390,
+        "height": 280,
+        "z": 31,
+        "tabOrder": 5
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "issue_severity",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Data Quality Issues",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Data Quality & Governance",
+      "visualType": "clusteredBarChart",
+      "title": "Quality dimensions",
+      "position": {
+        "x": 868,
+        "y": 216,
+        "width": 388,
+        "height": 280,
+        "z": 32,
+        "tabOrder": 6
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "quality_dimension",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Data Quality Score",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Data Quality & Governance",
+      "visualType": "table",
+      "title": "Quality issue analysis",
+      "position": {
+        "x": 24,
+        "y": 624,
+        "width": 1232,
+        "height": 74,
+        "z": 40,
+        "tabOrder": 13
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "issue_severity",
+            "kind": "column"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "issue_reason",
+            "kind": "column"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "pipeline_status",
+            "kind": "column"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Rejected Records",
+            "kind": "measure"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Duplicate Records",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Geographic Insights",
+      "visualType": "card",
+      "title": "Total Beneficiaries",
+      "position": {
+        "x": 24,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 10,
+        "tabOrder": 0
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Geographic Insights",
+      "visualType": "card",
+      "title": "Active Programmes",
+      "position": {
+        "x": 338,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 11,
+        "tabOrder": 1
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Active Programmes",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Geographic Insights",
+      "visualType": "card",
+      "title": "Total Budget",
+      "position": {
+        "x": 652,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 12,
+        "tabOrder": 2
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Budget",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Geographic Insights",
+      "visualType": "card",
+      "title": "Total Expenditure",
+      "position": {
+        "x": 966,
+        "y": 92,
+        "width": 270,
+        "height": 94,
+        "z": 13,
+        "tabOrder": 3
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Expenditure",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Geographic Insights",
+      "visualType": "slicer",
+      "title": "Date",
+      "position": {
+        "x": 24,
+        "y": 526,
+        "width": 390,
+        "height": 88,
+        "z": 20,
+        "tabOrder": 10
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "date",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Geographic Insights",
+      "visualType": "slicer",
+      "title": "Programme",
+      "position": {
+        "x": 446,
+        "y": 526,
+        "width": 390,
+        "height": 88,
+        "z": 21,
+        "tabOrder": 11
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "programme_name",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Geographic Insights",
+      "visualType": "slicer",
+      "title": "Province",
+      "position": {
+        "x": 868,
+        "y": 526,
+        "width": 388,
+        "height": 88,
+        "z": 22,
+        "tabOrder": 12
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "province",
+            "kind": "column"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#151027",
+        "border": "#8B5CF6",
+        "slicerMode": "Dropdown",
+        "title": {
+          "fontColor": "#A78BFA",
+          "fontSize": 11
+        }
+      }
+    },
+    {
+      "page": "Geographic Insights",
+      "visualType": "clusteredBarChart",
+      "title": "Beneficiaries by province",
+      "position": {
+        "x": 24,
+        "y": 216,
+        "width": 390,
+        "height": 280,
+        "z": 30,
+        "tabOrder": 4
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "province",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Geographic Insights",
+      "visualType": "clusteredBarChart",
+      "title": "Participation by municipality",
+      "position": {
+        "x": 446,
+        "y": 216,
+        "width": 390,
+        "height": 280,
+        "z": 31,
+        "tabOrder": 5
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "municipality",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Geographic Insights",
+      "visualType": "clusteredBarChart",
+      "title": "Programme performance by province",
+      "position": {
+        "x": 868,
+        "y": 216,
+        "width": 388,
+        "height": 280,
+        "z": 32,
+        "tabOrder": 6
+      },
+      "bindings": {
+        "Category": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "province",
+            "kind": "column"
+          }
+        ],
+        "Y": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "Target Achievement",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "dataLabels": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    },
+    {
+      "page": "Geographic Insights",
+      "visualType": "table",
+      "title": "Geographic programme summary",
+      "position": {
+        "x": 24,
+        "y": 624,
+        "width": 1232,
+        "height": 74,
+        "z": 40,
+        "tabOrder": 13
+      },
+      "bindings": {
+        "Values": [
+          {
+            "table": "impactflow_dashboard",
+            "field": "province",
+            "kind": "column"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "municipality",
+            "kind": "column"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Programme Count",
+            "kind": "measure"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Total Beneficiaries",
+            "kind": "measure"
+          },
+          {
+            "table": "impactflow_dashboard",
+            "field": "Target Achievement",
+            "kind": "measure"
+          }
+        ]
+      },
+      "formatting": {
+        "background": "#100C20",
+        "border": "#8B5CF6",
+        "dropShadow": true,
+        "title": {
+          "fontColor": "#F5F3FF",
+          "fontSize": 12
+        }
+      }
+    }
+  ]
+}

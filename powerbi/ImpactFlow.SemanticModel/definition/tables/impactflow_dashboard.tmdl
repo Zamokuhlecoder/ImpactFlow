@@ -1,0 +1,320 @@
+table impactflow_dashboard
+
+	measure 'Total Beneficiaries' =
+			SUM(impactflow_dashboard[beneficiaries])
+		formatString: #,0
+		displayFolder: Beneficiaries
+
+	measure 'Active Programmes' =
+			CALCULATE(
+			    DISTINCTCOUNT(impactflow_dashboard[programme_name]),
+			    impactflow_dashboard[programme_status] = "Active"
+			)
+		formatString: #,0
+		displayFolder: Programme
+
+	measure 'Programme Count' =
+			DISTINCTCOUNT(impactflow_dashboard[programme_name])
+		formatString: #,0
+		displayFolder: Programme
+
+	measure 'Total Budget' =
+			SUMX(
+			    VALUES(impactflow_dashboard[date]),
+			    SUMX(
+			        VALUES(impactflow_dashboard[programme_name]),
+			        CALCULATE(MAX(impactflow_dashboard[programme_budget_zar]))
+			    )
+			)
+		formatString: "R" #,0
+		displayFolder: Financial
+
+	measure 'Total Expenditure' =
+			SUMX(
+			    VALUES(impactflow_dashboard[date]),
+			    SUMX(
+			        VALUES(impactflow_dashboard[programme_name]),
+			        CALCULATE(MAX(impactflow_dashboard[programme_expenditure_zar]))
+			    )
+			)
+		formatString: "R" #,0
+		displayFolder: Financial
+
+	measure 'Remaining Budget' =
+			[Total Budget] - [Total Expenditure]
+		formatString: "R" #,0
+		displayFolder: Financial
+
+	measure 'Budget Utilisation' =
+			DIVIDE([Total Expenditure], [Total Budget])
+		formatString: 0.0%
+		displayFolder: Financial
+
+	measure 'Target Achievement' =
+			AVERAGEX(
+			    VALUES(impactflow_dashboard[indicator_code]),
+			    DIVIDE(
+			        MAX(impactflow_dashboard[actual_outcome]),
+			        MAX(impactflow_dashboard[target_outcome])
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: Monitoring
+
+	measure 'Performance Gap' =
+			[Target Achievement] - 1
+		formatString: 0.0%
+		displayFolder: Monitoring
+
+	measure 'Total Indicators' =
+			DISTINCTCOUNT(impactflow_dashboard[indicator_code])
+		formatString: #,0
+		displayFolder: Monitoring
+
+	measure 'New Beneficiaries' =
+			CALCULATE(
+			    SUM(impactflow_dashboard[beneficiaries]),
+			    impactflow_dashboard[beneficiary_type] = "New"
+			)
+		formatString: #,0
+		displayFolder: Beneficiaries
+
+	measure 'Returning Beneficiaries' =
+			CALCULATE(
+			    SUM(impactflow_dashboard[beneficiaries]),
+			    impactflow_dashboard[beneficiary_type] = "Returning"
+			)
+		formatString: #,0
+		displayFolder: Beneficiaries
+
+	measure 'Records Processed' =
+			SUMX(
+			    VALUES(impactflow_dashboard[date]),
+			    SUMX(
+			        VALUES(impactflow_dashboard[programme_name]),
+			        CALCULATE(MAX(impactflow_dashboard[records_processed]))
+			    )
+			)
+		formatString: #,0
+		displayFolder: Data Quality
+
+	measure 'Valid Records' =
+			SUMX(
+			    VALUES(impactflow_dashboard[date]),
+			    SUMX(
+			        VALUES(impactflow_dashboard[programme_name]),
+			        CALCULATE(MAX(impactflow_dashboard[valid_records]))
+			    )
+			)
+		formatString: #,0
+		displayFolder: Data Quality
+
+	measure 'Rejected Records' =
+			SUMX(
+			    VALUES(impactflow_dashboard[date]),
+			    SUMX(
+			        VALUES(impactflow_dashboard[programme_name]),
+			        CALCULATE(MAX(impactflow_dashboard[rejected_records]))
+			    )
+			)
+		formatString: #,0
+		displayFolder: Data Quality
+
+	measure 'Duplicate Records' =
+			SUMX(
+			    VALUES(impactflow_dashboard[date]),
+			    SUMX(
+			        VALUES(impactflow_dashboard[programme_name]),
+			        CALCULATE(MAX(impactflow_dashboard[duplicate_records]))
+			    )
+			)
+		formatString: #,0
+		displayFolder: Data Quality
+
+	measure 'Data Quality Score' =
+			AVERAGE(impactflow_dashboard[data_quality_score])
+		formatString: 0.0
+		displayFolder: Data Quality
+
+	measure 'Data Quality Issues' =
+			SUMX(
+			    VALUES(impactflow_dashboard[date]),
+			    SUMX(
+			        VALUES(impactflow_dashboard[programme_name]),
+			        CALCULATE(MAX(impactflow_dashboard[quality_issue_count]))
+			    )
+			)
+		formatString: #,0
+		displayFolder: Data Quality
+
+	column date
+		dataType: dateTime
+		dataCategory: Time
+		sourceColumn: date
+
+	column year
+		dataType: int64
+		sourceColumn: year
+
+	column quarter
+		dataType: string
+		sourceColumn: quarter
+
+	column programme_name
+		dataType: string
+		sourceColumn: programme_name
+
+	column programme_status
+		dataType: string
+		sourceColumn: programme_status
+
+	column organisation
+		dataType: string
+		sourceColumn: organisation
+
+	column province
+		dataType: string
+		sourceColumn: province
+
+	column municipality
+		dataType: string
+		sourceColumn: municipality
+
+	column indicator_code
+		dataType: string
+		sourceColumn: indicator_code
+
+	column indicator_name
+		dataType: string
+		sourceColumn: indicator_name
+
+	column indicator_unit
+		dataType: string
+		sourceColumn: indicator_unit
+
+	column target_outcome
+		dataType: double
+		sourceColumn: target_outcome
+
+	column actual_outcome
+		dataType: double
+		sourceColumn: actual_outcome
+
+	column beneficiaries
+		dataType: int64
+		sourceColumn: beneficiaries
+
+	column target_beneficiaries
+		dataType: int64
+		sourceColumn: target_beneficiaries
+
+	column programme_budget_zar
+		dataType: double
+		sourceColumn: programme_budget_zar
+
+	column programme_expenditure_zar
+		dataType: double
+		sourceColumn: programme_expenditure_zar
+
+	column remaining_budget_zar
+		dataType: double
+		sourceColumn: remaining_budget_zar
+
+	column budget_utilisation
+		dataType: double
+		sourceColumn: budget_utilisation
+
+	column age_group
+		dataType: string
+		sourceColumn: age_group
+
+	column gender
+		dataType: string
+		sourceColumn: gender
+
+	column beneficiary_type
+		dataType: string
+		sourceColumn: beneficiary_type
+
+	column data_quality_score
+		dataType: double
+		sourceColumn: data_quality_score
+
+	column quality_dimension
+		dataType: string
+		sourceColumn: quality_dimension
+
+	column quality_dimension_score
+		dataType: double
+		sourceColumn: quality_dimension_score
+
+	column records_processed
+		dataType: int64
+		sourceColumn: records_processed
+
+	column valid_records
+		dataType: int64
+		sourceColumn: valid_records
+
+	column rejected_records
+		dataType: int64
+		sourceColumn: rejected_records
+
+	column duplicate_records
+		dataType: int64
+		sourceColumn: duplicate_records
+
+	column quality_issue_count
+		dataType: int64
+		sourceColumn: quality_issue_count
+
+	column issue_severity
+		dataType: string
+		sourceColumn: issue_severity
+
+	column issue_reason
+		dataType: string
+		sourceColumn: issue_reason
+
+	column pipeline_status
+		dataType: string
+		sourceColumn: pipeline_status
+
+	column source
+		dataType: string
+		sourceColumn: source
+
+	column data_source_type
+		dataType: string
+		sourceColumn: data_source_type
+
+	column retrieved_at
+		dataType: dateTime
+		sourceColumn: retrieved_at
+
+	partition impactflow_dashboard = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(CsvPath), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",
+				        {{"date", type datetime}, {"year", Int64.Type}, {"quarter", type text},
+				         {"programme_name", type text}, {"programme_status", type text},
+				         {"organisation", type text}, {"province", type text}, {"municipality", type text},
+				         {"indicator_code", type text}, {"indicator_name", type text},
+				         {"indicator_unit", type text}, {"target_outcome", type number},
+				         {"actual_outcome", type number}, {"beneficiaries", Int64.Type},
+				         {"target_beneficiaries", Int64.Type}, {"programme_budget_zar", type number},
+				         {"programme_expenditure_zar", type number}, {"remaining_budget_zar", type number},
+				         {"budget_utilisation", type number}, {"age_group", type text},
+				         {"gender", type text}, {"beneficiary_type", type text},
+				         {"data_quality_score", type number}, {"quality_dimension", type text},
+				         {"quality_dimension_score", type number}, {"records_processed", Int64.Type},
+				         {"valid_records", Int64.Type}, {"rejected_records", Int64.Type},
+				         {"duplicate_records", Int64.Type}, {"quality_issue_count", Int64.Type},
+				         {"issue_severity", type text}, {"issue_reason", type text},
+				         {"pipeline_status", type text}, {"source", type text},
+				         {"data_source_type", type text}, {"retrieved_at", type datetime}})
+				in
+				    #"Changed Type"

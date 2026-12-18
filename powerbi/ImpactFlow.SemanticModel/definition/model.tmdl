@@ -4,20 +4,5 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-ref table dim_date
-ref table dim_programme
-ref table dim_location
-ref table dim_beneficiary
-ref table dim_indicator
-ref table dim_organisation
-ref table fact_beneficiary_participation
-ref table fact_programme_outcomes
-ref table fact_expenditure
-ref table fact_assessments
-ref table bi_v_programme_performance
-ref table bi_v_beneficiary_participation
-ref table bi_v_financial_performance
-ref table bi_v_quality_summary
-ref table bi_v_quality_issues
-ref table bi_v_refresh_status
+ref table impactflow_trending
 

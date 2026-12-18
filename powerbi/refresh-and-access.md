@@ -2,31 +2,26 @@
 
 ## Refresh sequence
 
-The only safe sequence is:
+The CSV-only model has no database or pipeline refresh sequence:
 
-1. Data ingestion
-2. ETL processing
-3. Data quality validation
-4. Warehouse loading
-5. dbt transformations
-6. Gold dataset publication
-7. Power BI refresh
+1. Review the approved CSV in `data/impactflow-trending.csv`.
+2. Keep the CSV schema and indicator codes unchanged.
+3. Refresh the model in Power BI Desktop.
 
-Do not trigger Power BI refresh before the warehouse and Gold datasets are ready. `GET /api/v1/bi/refresh/status` reports warehouse readiness, but no Power BI Service integration is configured in this repository.
+The repository's API and warehouse are not Power BI data sources.
 
 ## Power BI Desktop
 
-Desktop refresh uses the current user's Power BI credentials and is suitable for development only. It does not prove that scheduled refresh is operational.
-
-Open `ImpactFlow.pbip` in Power BI Desktop, then select **Refresh** only after
-the PostgreSQL warehouse is available. The project defaults to
-`localhost/impactflow/public`; change the `Server`, `Database` and `Schema`
-expressions only in the local Power BI model. Authentication is prompted by
-Power BI and must not be committed.
+Open `ImpactFlow.pbip` in Power BI Desktop, then select **Refresh**. The model
+uses `CsvPath`, which defaults to `data/impactflow-trending.csv`. Change the
+expression only in the local Power BI model when the approved CSV is stored
+elsewhere. No database credentials are required.
 
 ## Power BI Service
 
-Scheduled refresh requires an approved tenant, workspace, dataset, gateway and service credentials. Configure a dedicated PostgreSQL read-only role. Store credentials in the gateway or Service, never in frontend code or source control.
+Scheduled refresh requires an approved tenant, workspace, dataset and gateway.
+The gateway must have access to the approved CSV location. Do not configure
+database credentials for this model.
 
 The repository has no tenant, workspace, gateway or licence information. The API's refresh trigger deliberately returns `503` until an authorised integration is configured.
 
@@ -39,7 +34,8 @@ If embedding is unavailable, publish professional report links from a controlled
 ## Access controls
 
 - Limit report access by role and workspace.
-- Restrict aggregate beneficiary reports to authorised viewers.
-- Hide technical keys and beneficiary IDs.
+- Keep source URLs and provenance metadata hidden from report users.
+- Restrict access to the approved public-context CSV if organisational policy
+  requires it.
 - Use row-level security only after defining approved roles and test users.
 - Record report access and refresh activity in the organisation's audit system.

@@ -2,74 +2,39 @@
 
 ## Model design
 
-Use a star schema. Dimensions filter facts in one direction; facts do not filter dimensions.
+The Power BI model is deliberately CSV-only. It has one import table,
+`impactflow_trending`, loaded from `data/impactflow-trending.csv`. It does not
+connect to PostgreSQL or any other database.
 
 `ImpactFlow.SemanticModel/definition/` contains the runnable TMDL source used
 by the `ImpactFlow.pbip` project. `build_model.py` regenerates the repository's
-source `model.bim`, which can be converted to TMDL with pbi-tools. The generated
-model adds PostgreSQL partition sources, curated reporting views, DAX measures,
-cardinality metadata and hierarchies.
+source `model.bim`, which can be converted to TMDL with pbi-tools.
 
-### Dimensions
+### Table grain
 
-- `dim_date`: date key, full date, day, month, month name, quarter and year.
-- `dim_programme`: programme ID, name, category and status.
-- `dim_location`: province, district, municipality and location name.
-- `dim_beneficiary`: pseudonymous beneficiary ID, gender, age group, province and registration date.
-- `dim_indicator`: indicator ID, name, category, measurement unit and description.
-- `dim_organisation`: organisation ID, name and type.
+`impactflow_trending` has one row per country, indicator and year. The
+`value` column contains the measure value, while `unit` identifies whether the
+value is people, percent or current US dollars. Use `indicator_code` to filter
+the three indicators and do not combine their values without indicator filters.
 
-### Facts
+The model adds `year_date` from the CSV `year` column for date-axis visuals.
+`source_url` is hidden because it is provenance metadata rather than a report
+field.
 
-- `fact_beneficiary_participation`: beneficiary + programme + location + date. `participation_count` is additive.
-- `fact_programme_outcomes`: programme + location + indicator + date. Target, actual and achievement are additive only when the report uses the intended grain.
-- `fact_expenditure`: programme + organisation + location + date. The current Silver contract does not populate this table.
-- `fact_assessments`: beneficiary + programme + indicator + date. The current Silver contract does not populate this table.
+## Measures
 
-## Relationships
+- `Population`: maximum value where `indicator_code` is `SP.POP.TOTL`.
+- `Unemployment`: maximum value where `indicator_code` is `SL.UEM.TOTL.ZS`.
+- `GDP per capita`: maximum value where `indicator_code` is `NY.GDP.PCAP.CD`.
 
-All relationships are many-to-one, single-direction:
-
-- `fact_beneficiary_participation` -> `dim_beneficiary`
-- `fact_beneficiary_participation` -> `dim_programme`
-- `fact_beneficiary_participation` -> `dim_location`
-- `fact_beneficiary_participation` -> `dim_date`
-- `fact_programme_outcomes` -> `dim_programme`
-- `fact_programme_outcomes` -> `dim_location`
-- `fact_programme_outcomes` -> `dim_indicator`
-- `fact_programme_outcomes` -> `dim_date`
-- `fact_expenditure` -> `dim_programme`
-- `fact_expenditure` -> `dim_organisation`
-- `fact_expenditure` -> `dim_location`
-- `fact_expenditure` -> `dim_date`
-- `fact_assessments` -> `dim_beneficiary`
-- `fact_assessments` -> `dim_programme`
-- `fact_assessments` -> `dim_indicator`
-- `fact_assessments` -> `dim_date`
-
-Do not create many-to-many relationships. Use `dim_date[full_date]` as the date table and mark it as a date table. Create date and province hierarchies in the model.
-
-## Curated reporting views
-
-Use these views for report visuals:
-
-- `bi_v_programme_performance`
-- `bi_v_beneficiary_participation`
-- `bi_v_financial_performance`
-- `bi_v_quality_summary`
-- `bi_v_quality_issues`
-- `bi_v_refresh_status`
-
-The beneficiary view aggregates participation at programme + province + date level and does not expose beneficiary IDs. Hide technical keys and the beneficiary dimension where reports are authorised only for aggregate analysis.
-
-The project uses `Server`, `Database` and `Schema` M expressions. Defaults are
-`localhost`, `impactflow` and `public`. Database credentials are prompted by
-Power BI Desktop and are never stored in the project.
+The model uses the `CsvPath` expression, which defaults to
+`data/impactflow-trending.csv`. Change it only in the local Power BI model
+when the approved CSV is stored elsewhere.
 
 ## Field formatting
 
 - Date fields: `dd MMM yyyy`.
-- Currency: South African rand (`R`), with two decimals.
-- Percentages: one decimal.
+- GDP per capita: US dollars, with two decimals.
+- Percentages: three decimals.
 - Counts: whole numbers.
-- Hide surrogate keys, technical IDs and sample values not intended for report users.
+- Hide source URLs and other provenance fields not intended for report users.

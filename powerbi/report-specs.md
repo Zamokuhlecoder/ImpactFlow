@@ -1,36 +1,31 @@
-# Report page specifications
+# CSV-only report page specifications
 
-## Executive Overview
+The report uses only `impactflow_trending` from
+`data/impactflow-trending.csv`. It does not include programme, beneficiary,
+financial or quality data.
 
-KPI cards: Total Programmes, Total Beneficiaries, Total Budget, Actual Expenditure, Budget Utilisation, Achievement Percentage.
+## National Context
+
+Use `year_date` for the date axis and `indicator_name` for the legend.
+
+KPI cards:
+
+- Population
+- Unemployment
+- GDP per capita
 
 Visuals:
 
-- Programme performance overview (bar chart).
-- Budget versus expenditure (clustered bar chart).
-- Monthly participation trend (line chart).
-- Programme performance comparison (bar chart).
-- Provincial performance (map or province bar chart).
+- Population trend (line chart).
+- Unemployment trend (line chart).
+- GDP per capita trend (line chart).
+- Indicator comparison table with `year`, `indicator_name`, `value` and `unit`.
 
-Slicers: reporting period, programme, province and programme category.
+Slicers: year and indicator.
 
-## Monitoring & Evaluation
-
-Use target versus actual bar charts, indicator performance tables, outcome trend lines and province/programme comparisons. Do not invent baseline or target values. Display `No target` when a target is null or zero.
-
-## Financial Performance
-
-KPI cards: Total Budget, Actual Expenditure, Remaining Budget and Budget Utilisation.
-
-Visuals: expenditure by programme, expenditure by province, monthly expenditure trend and variance. Highlight high or low utilisation only from actual fact rows; do not infer missing financial data.
-
-## Beneficiary & Programme Analytics
-
-Use aggregate participation, beneficiary distribution, attendance, completion, trend and provincial distribution. The beneficiary view contains no individual beneficiary identity. Do not expose pseudonymous IDs in report pages.
-
-## Data Quality & Governance
-
-Use the existing quality rule methodology. Show overall quality score, quality by dataset and dimension, failed checks, open issues and rejected records. Do not calculate a new score or expose failed record values.
+Do not combine values across indicators without filtering by `indicator_code`.
+The 2025 observations are World Bank estimates and should not be presented as
+final survey results.
 
 ## Visual design
 

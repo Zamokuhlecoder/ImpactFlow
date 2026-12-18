@@ -66,11 +66,10 @@ an authorised tenant, workspace, gateway, licence and credentials exist.
 `POST /api/v1/bi/refresh/trigger` returns `503` rather than claiming success.
 
 Power BI source assets are in [`../powerbi/`](../powerbi/). The runnable
-`ImpactFlow.pbip` project contains the five report pages and a semantic model
-with parameterised PostgreSQL partitions, DAX measures and report specifications.
-Power BI Desktop project opening is validated locally. A live database refresh
-requires PostgreSQL to be running and authenticated through the Power BI
-credential prompt.
+`ImpactFlow.pbip` project contains the report pages and a CSV-only semantic
+model. It uses `data/impactflow-trending.csv` and does not connect to PostgreSQL.
+Power BI Desktop project opening is validated locally. Database refresh and
+Power BI Service integration remain outside this CSV-only model.
 
 ### Configure external sources
 

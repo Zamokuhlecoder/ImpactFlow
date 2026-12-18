@@ -1,6 +1,2 @@
-expression Server = "localhost"
-
-expression Database = "impactflow"
-
-expression Schema = "public"
+expression CsvPath = "data/impactflow-trending.csv"
 
